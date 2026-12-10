@@ -13,6 +13,7 @@ import '../src-shared/tokens.css';
 import '../src-apps/styles.css';
 import '../src-shared/management.css';
 import './styles.css';
+import '../src-shared/mobile.css';
 
 const doc=(name,kind,sizeLabel,updated,source,category,summary,tags,chunks,tokens,segments)=>({name,kind,sizeLabel,updated,source,category,summary,tags,chunks,tokens,ready:true,segments,content:summary});
 const libraries=[

@@ -13,6 +13,7 @@ import Bindings from './Bindings.jsx';
 import '../src-shared/tokens.css';
 import '../src-apps/styles.css';
 import './styles.css';
+import '../src-shared/mobile.css';
 function Organization(){
  const [employees,setEmployees,storageError]=useLocalData('office-employees-v1',initialEmployees);
  const [query,setQuery]=useState(''),[department,setDepartment]=useState('all'),[status,setStatus]=useState('all'),[view,setView]=useState('list'),[form,setForm]=useState(null),[message,setMessage]=useState('');

@@ -10,6 +10,7 @@ const skip=new Set(['SCRIPT','STYLE','TEXTAREA','NOSCRIPT']);
 // Hand-written additions for text the pages build from pieces around numbers and names
 const days=['日','一','二','三','四','五','六'],dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const en={...generated,
+ 'Jira 專案代碼':'Jira project','發佈對象':'Audience','程式庫數量':'Repositories','狀態':'Status',
  '位 Agent 上線中 ·':'agents online ·','人':'people','筆':'records','個檔案':'files','個 Agent':'agents','筆資料':'rows','個欄位':'fields',
  '由':'Created by','建立':'',
  '已回答':'answered','待回答':'unanswered','需求摘要：':'Summary:','訪談 · 第':'Interview · question','題 / 共':'of','個技能':'skills','個開場問句':'opening questions','個待確認':'open questions','已套用':'Applied',

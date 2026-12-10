@@ -1,0 +1,107 @@
+/* Phone layout only. Desktop rules stay outside this query. */
+@media (max-width: 720px) {
+  html body :is(.page-heading, .management .page-heading) {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px;
+  }
+  html body :is(.page-heading, .management .page-heading) > div { min-width: 0; }
+  html body :is(.page-heading h1, .management .page-heading h1, .office-header h1) {
+    text-wrap: balance;
+    overflow-wrap: normal;
+  }
+  html body :is(.page-heading p, .management .page-heading p, .office-header p, .manage-card p, .gallery-card > p, .market-card > p, .app-open p) {
+    max-width: none;
+    font-size: 10pt;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  html body button.bot-bubble.op-button { display: none !important; }
+  html body .project-tab-row,
+  html body .heading-actions,
+  html body .catalog-bar,
+  html body .capability-actions,
+  html body .org-heading-actions,
+  html body .board-toolbar,
+  html body .board-toolbar-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  html body .project-tab-row .heading-actions,
+  html body .catalog-bar .capability-actions { margin-left: 0; }
+  html body .catalog-bar nav.button-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    max-width: 100%;
+    overflow: visible;
+  }
+  html body .dataset-table-wrap,
+  html body .directory-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body .dataset-table-wrap { width: 100%; }
+  html body .dataset-table:not(.project-table) { min-width: 520px; }
+  html body .dataset-table:not(.project-table) :is(th, td) {
+    white-space: nowrap;
+    font-size: 10pt;
+  }
+  html body .project-table,
+  html body .project-table tbody { display: block; min-width: 0; width: 100%; }
+  html body .project-table thead { display: none; }
+  html body .project-table tr {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+  html body .project-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    font-size: 10pt;
+  }
+  html body .project-table td::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--ink-2);
+  }
+  html body .bot-bubble strong,
+  html body .bubble-meta,
+  html body .board-toolbar .agent-search input,
+  html body .agent-search input,
+  html body .stage-filters button,
+  html body .op-segmented > button {
+    font-size: 10pt;
+    white-space: normal;
+  }
+  html body :is(.op-button, .button-tabs button, .board-toolbar button, .board-add-agent, .heading-actions .op-button, .stage-filters button, .op-segmented > button) {
+    min-height: 44px;
+    font-size: 10pt;
+  }
+  html body .agent-dock-item .agent-dock-settings,
+  html body .bot-name-actions .bot-settings-button {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  html body .office-copy > p,
+  html body .hero-feature p,
+  html body .hero-feature h2,
+  html body .platform-capabilities > div,
+  html body .deployment-panel li,
+  html body .task-demo,
+  html body .scene-pin,
+  html body .scene-pin .pin-detail {
+    font-size: 10pt;
+    text-wrap: pretty;
+  }
+}

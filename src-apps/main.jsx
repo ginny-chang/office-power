@@ -12,6 +12,7 @@ import AppEditor from './AppEditor.jsx';
 import '../src-shared/tokens.css';
 import './styles.css';
 import './workspace-updates.css';
+import '../src-shared/mobile.css';
 function MarketCard({item,installed,onOpen,onAdd,onChat}){
  return <article className="market-card" style={{'--app-color':item.color}}>
   <button type="button" className="card-expand" aria-label={`在新分頁開啟${item.name}`} onClick={onOpen}><Maximize2 size={16}/></button>
