@@ -14,6 +14,7 @@ import {Welcome,NovaAppCard,RichReply} from './ConversationContent.jsx';
 // Tokens load first in dev and build alike (Vite emits shared CSS ahead of page CSS); page layers override them.
 import '../src-shared/tokens.css';
 import './styles.css';
+import '../src-shared/mobile.css';
 import '../src-shared/create-agent.css';
 
 const seed=[

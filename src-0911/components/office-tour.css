@@ -373,7 +373,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #627d9f;outline-offset:5p
 /* 02 and 04 present the office centred, with the copy stacked above it. */
 .chapter-3 .office-narrative{left:8%;right:8%;width:84%;top:9%;
  text-align:center;max-height:none;overflow:visible;pointer-events:none}
-.chapter-3 .office-copy>p{max-width:640px;margin-left:auto;margin-right:auto}
+.chapter-3 .office-copy>p{position:relative;z-index:3;max-width:640px;margin:0 auto 18px;padding:0 8px}
 .chapter-3 .office-copy h1 br{display:none}
 .chapter-3 .office-scene::after{display:none}
 .chapter-3 .office-caption{display:none}

@@ -11,6 +11,7 @@ import {LayoutGrid,MessageCircle,Blocks,Clock,Box,Users,Search,ChevronRight,Chev
 // Tokens load first in dev and build alike (Vite emits shared CSS ahead of page CSS); page layers override them.
 import '../src-shared/tokens.css';
 import './styles.css';
+import '../src-shared/mobile.css';
 import AgentSettings from './AgentSettings.jsx';
 import useLocalData from '../src-shared/useLocalData.js';
 import ScheduleSettings, {initialSchedules, scheduleLabel, nextRun} from './ScheduleSettings.jsx';

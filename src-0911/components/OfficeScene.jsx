@@ -174,7 +174,7 @@ function Workstation({copy,at,index,selected,reduced,markers,chapter,taskStage,c
     <group ref={worker}><Agent panic={budgetAlarm} at={[0,.07,.62]} ambient={ambient} index={index} reduced={reduced} working={chapter===5||(markers&&chapter===1&&index===0&&building)} waving={markers&&chapter===1&&index===0&&waving} active={markers&&chapter===2&&index===0&&taskStage>0} celebrate={markers&&chapter===2&&index===0&&celebrating} hovered={hovered===index&&interactive} onHover={interactive?e=>{e.stopPropagation();onHover(index);}:undefined} onLeave={interactive?()=>onHover(null):undefined} onSelect={interactive?e=>{e.stopPropagation();onHover(hovered===index?null:index);}:undefined}/></group>
     {markers&&chapter===2&&index===0&&taskStage>0&&<group position={[.45,2.05,.6]}><mesh><sphereGeometry args={[.13,20,16]}/><meshStandardMaterial color="#fff0b0" emissive="#ffe298" emissiveIntensity={2}/></mesh><Box at={[0,-.16,0]} size={[.11,.09,.11]} color="#a2a9b4"/><pointLight color="#ffebad" intensity={1.3} distance={2}/></group>}
     {markers&&chapter===2&&index===0&&celebrating&&<Fireworks reduced={reduced}/>}
-    {markers&&(interactive||(chapter===2&&index===0&&taskStage>0))&&!(soloMarker&&interactive&&hovered!==index)&&<Html position={[0,2.12,-.05]} center zIndexRange={[8,0]}>
+    {markers&&(interactive||(chapter===2&&index===0&&taskStage>0))&&!(soloMarker&&interactive&&hovered!==index)&&<Html position={[0,chapter===3?1.55:2.12,-.05]} center zIndexRange={[8,0]}>
     <div className="agent-marker" onMouseEnter={()=>interactive&&onHover(index)} onMouseLeave={()=>interactive&&onHover(null)}>
     {<div className="agent-bubble">
     <div className="bubble-heading"><Icon name={chapter===0?['spark','book','chat','upgrade'][index]:['people','money','trend','shield'][index]}/><strong>{chapter===0?copy.features[[0,4,3,5][index]].title:label}</strong></div>
@@ -346,7 +346,7 @@ function AtlasWorld({copy,openingStarted,progress,panelGaze,reduced,chapter,task
     const zoom=1+finale*(mobile?.4:.92);
     eye.fromArray(shot.position).multiplyScalar(zoom);
     // 04 lifts the look-at point so the office clears the heading stacked above it.
-    const liftGoal=tour&&chapter===3?1.15:0;
+    const liftGoal=tour&&chapter===3?1.72:0;
     lift.current=reduced?liftGoal:THREE.MathUtils.damp(lift.current,liftGoal,3.2,dt);
     target.set(0,.55+lift.current,0);
     // 01: desktop rings the robot with panels; phones stack the cards above it and
