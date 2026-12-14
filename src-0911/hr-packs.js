@@ -46,18 +46,19 @@ export const hrPacks = [
     ],
   },
   {
-    id: "finance",
-    label: "財務 Pack",
-    team: "財務",
-    status: "soon",
-    statusLabel: "COMING SOON",
-  },
-  {
     id: "sales",
     label: "業務 Pack",
     team: "業務",
-    status: "soon",
-    statusLabel: "COMING SOON",
+    status: "available",
+    statusLabel: "AVAILABLE",
+    // Sales scenarios carry their own headline and blurb; each plays at most 8 s.
+    scenarios: [
+      { visual: "pipeline", title: "商機總覽儀表板", heading: ["商機進度，", "一眼掌握。"], blurb: "首頁列出進行中商機的金額、數量，以及合約審閱、待用印、待開立發票的案子。" },
+      { visual: "followup", title: "商機跟進優先排序", heading: ["越接近成交，", "越先跟進。"], blurb: "進行中的商機依階段排序，越接近成交排越前面，同階段再依預計成交日排列。" },
+      { visual: "suggest", title: "信件更新建議", heading: ["信件裡的更新，", "確認後再套用。"], blurb: "AI 從往來信件整理出更新建議，每一筆都能選擇套用或略過。" },
+      { visual: "invoice", title: "發票期別追蹤", heading: ["每一期發票，", "都追得到。"], blurb: "待開立與已申請的期別依預計開立日排列，已成交卻沒建期別的商機也會提醒。" },
+      { visual: "reports", title: "週報月報一鍵產生", heading: ["週報月報，", "一鍵產生。"], blurb: "週報產生 Email 內文與表格，月報自動把商機分成四類。" },
+    ],
   },
 ];
 
@@ -124,3 +125,6 @@ export const scenarioReadouts = [
 
 // Seconds each scenario plays before advancing on its own.
 export const scenarioDurations = [25, 25, 12, 12, 12];
+// Sales scenarios are capped at 8 s each.
+export const salesScenarioDurations = [8, 8, 8, 8, 8];
+export const packDurations = { hr: scenarioDurations, sales: salesScenarioDurations };

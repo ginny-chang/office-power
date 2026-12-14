@@ -6,7 +6,7 @@ import { scenarioDurations } from '../hr-packs';
 const ScenarioTime = createContext({ time: 0, reduced: true });
 export const useScenarioTime = () => useContext(ScenarioTime);
 
-export default function ScenarioClock({ active, entry, reduced, scenario = 0, playing, onComplete, replay = 0, children }) {
+export default function ScenarioClock({ active, entry, reduced, scenario = 0, playing, onComplete, replay = 0, durations = scenarioDurations, children }) {
   const [time, setTime] = useState(0);
   const complete = useRef(onComplete);
   complete.current = onComplete;
@@ -21,13 +21,14 @@ export default function ScenarioClock({ active, entry, reduced, scenario = 0, pl
       const step = Math.min(.25, (now - last) / 1000);
       last = now;
       // Hold the clock while the stage is scrolled away or the tab is hidden.
-      if (entry.current < .95 || document.hidden || (playing && !playing.current)) return;
+      // window.__opCapture (preview recording only) drives time from outside.
+      if (entry.current < .95 || document.hidden || (playing && !playing.current) || window.__opCapture) return;
       elapsed += step;
-      if (elapsed >= scenarioDurations[scenario]) { elapsed = 0; complete.current?.(); }
+      if (elapsed >= durations[scenario]) { elapsed = 0; complete.current?.(); }
       setTime(elapsed);
     }, 100);
     return () => clearInterval(timer);
-  }, [active, entry, reduced, scenario, playing, replay]);
+  }, [active, entry, reduced, scenario, playing, replay, durations]);
 
   return <ScenarioTime.Provider value={{ time: reduced ? 20 : time, reduced }}>{children}</ScenarioTime.Provider>;
 }

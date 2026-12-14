@@ -106,3 +106,8 @@
 
 /* Same orphan guard for the use-case copy. */
 .case-copy-inner h2,.case-description,.case-accordion li button,.case-readout>span{text-wrap:balance;line-break:strict}
+
+/* Sales room: keep the left wall (clock, window, plant) clear of the copy-column fade. */
+@media (min-width:651px){.case-pack--sales .case-scene{-webkit-mask-image:linear-gradient(to right,transparent 0%,transparent 27%,#000 32%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,transparent 27%,#000 32%,#000 100%)}}
+/* Sales stage: no radial highlight, so the canvas and the page share exactly #e6e8ed. */
+.case-pack--sales.case-stage:before{background:none}
