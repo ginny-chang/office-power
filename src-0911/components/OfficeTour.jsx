@@ -184,17 +184,6 @@ export default function OfficeTour() {
 
   const jumpToCases = () => document.getElementById('usecases')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
   useEffect(() => { setHovered(null); setAutoAgent(0); setDeckTick(0); }, [chapter, phase]);
-  useEffect(() => {
-    if (phase !== 'tour' || chapter !== 0 || hovered !== null || !visible || reduced) return;
-    const timer = setInterval(() => setDeckTick((i) => (i + 1) % features.length), 3400);
-    return () => clearInterval(timer);
-  }, [phase, chapter, hovered, visible, reduced]);
-  useEffect(() => {
-    if (phase!=='tour'||(chapter!==0&&chapter!==3)||hovered!==null||!visible||reduced) return;
-    if (narrow&&chapter===3) return;
-    const timer=setInterval(()=>setAutoAgent(i=>(i+1)%4),3000);
-    return ()=>clearInterval(timer);
-  },[phase,chapter,hovered,visible,reduced,narrow]);
   useEffect(()=>{
     if(phase!=='tour'||chapter!==1)return;
     setAppSpec(freshSpec());

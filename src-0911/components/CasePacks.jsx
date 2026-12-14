@@ -41,7 +41,7 @@ export default function CasePacks({ packs }) {
   const index = useRef(0), entry = useRef(0), playing = useRef(false), onScreen = useRef(false);
   const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(false);
-  const [auto, setAuto] = useState(true);
+  const [auto, setAuto] = useState(false);
   const [replay, setReplay] = useState(0);
   const [ready, setReady] = useState(false);
   const readyRef = useRef(false);
