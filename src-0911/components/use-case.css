@@ -111,3 +111,5 @@
 @media (min-width:651px){.case-pack--sales .case-scene{-webkit-mask-image:linear-gradient(to right,transparent 0%,transparent 27%,#000 32%,#000 100%);mask-image:linear-gradient(to right,transparent 0%,transparent 27%,#000 32%,#000 100%)}}
 /* Sales stage: no radial highlight, so the canvas and the page share exactly #e6e8ed. */
 .case-pack--sales.case-stage:before{background:none}
+.case-pack--sales .case-accordion button{color:#596678;opacity:1}
+.case-pack--sales .case-accordion button:hover{color:#303945}

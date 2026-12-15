@@ -9,6 +9,7 @@ import { salesScenarioDurations } from '../hr-packs';
 // Sales Pack meeting room. One clay-style room, five scenarios of at most 8 s,
 // and a camera that glides to a different shot for each scenario.
 const VISUALS = ['pipeline', 'followup', 'suggest', 'invoice', 'reports'];
+const CORAL = '#e8836f', CORAL_INK = '#b8432f', CORAL_BG = '#fbe3de';
 const C = {
   bg: '#e6e8ed', wall: '#eef0f3', floor: '#e9ebef', rug: '#dadee5', table: '#c3ab91', chair: '#c9b29a',
   leg: '#9aa3b0', frame: '#b8bfc9', slate: '#3d4856', slateCell: '#4a5666', ink: '#303945', muted: '#738298',
@@ -22,11 +23,20 @@ const TEXT = {
     pipeline: '商機總覽', pipelineValue: '進行中商機金額',
     kpi: ['進行中商機數', '合約審閱中', '待用印', '待開立發票'],
     pill: '進行中商機金額  NT$48.6M', statusPill: '合約審閱 4 · 待用印 2 · 待開票 3',
-    win: '成交機率', best: '最高成交率',
-    suggest: '信件更新建議', dialogTitle: '更新建議', dialogBody: '科技公司 · 階段 → 合約審閱', skip: '略過', confirm: '確認', applied: '✓ 更新套用完成',
-    invoice: '發票期別追蹤', week: ['日', '一', '二', '三', '四', '五', '六'],
-    paid: '✓ 科技公司 第 1 期 · 已收款', issued: '✓ 物流公司 第 1 期 · 已開立',
-    processing: '整理中…', reports: '週報 · 月報', checklist: ['週報摘要', '月報四類', '匯出就緒'],
+    win: '成交機率', followUp: '需要跟進', cardStage: '待用印・成交機率',
+    stages: ['待用印', '合約審閱', '議價協商', '提案報價'], kpiCards: [['進行中商機數', 23, 'blue'], ['合約審閱中', 4, 'amber'], ['待用印', 2, 'lavender'], ['待開立發票', 3, 'mint']],
+    copyEmail: '複製 Email', downloadPpt: '下載 PPT',
+    suggest: '信件更新建議', dialogTitle: '更新建議', dialogBody: '科技公司 · 階段 → 合約審閱', skip: '略過', confirm: '確認', applied: '更新套用完成',
+    updTitle: '可更新', updCount: '3 筆', updRows: [['科技公司', '階段 → 合約審閱'], ['生醫公司', '會議更新'], ['物流公司', '新訂單交付更新']], applyAll: '全部套用', appliedSub: '3 筆商機已更新',
+    invoice: '發票期別追蹤', month: '12月', week: ['日', '一', '二', '三', '四', '五', '六'],
+    inst: [
+      { pill: '已開立', date: '12/08', line: '物流公司 第3期', day: 8, tone: 'mint' },
+      { pill: '已申請', date: '12/16', line: '生醫公司 第1期', day: 16, tone: 'blue' },
+      { pill: '待開立', date: '12/22', line: '科技公司 第2期', day: 22, tone: 'amber' },
+    ],
+    warnPill: '已成交未建期別', warnCo: '製造公司', warnLine: '12/18 成交，尚未建立期別', tileDay: '18', tileCo: '製造公司',
+    paid: '科技公司 第 1 期 · 已收款', issued: '物流公司 第 1 期 · 已開立',
+    processing: '整理中…', reports: '週報 · 月報', funnelTitle: '銷售漏斗', prioLegend: ['高', '中', '低'], funnelStages: ['潛在客戶', '需求確認', '提案報價', '議價協商', '合約審閱', '待用印'], dealsUnit: '筆', genWeekly: '產生週報', genMonthly: '產生月報', slideTitle: 'APAC Pipeline Review・12 月', downloadDeck: '下載簡報', dlDone: '下載完成', checklist: ['週報摘要', '月報四類', '匯出就緒'],
     deals: ['科技公司', '生醫公司', '物流公司'],
     legend: [['進行中商機', 23], ['合約審閱', 4], ['待用印', 2], ['待開票', 3]],
   },
@@ -34,11 +44,20 @@ const TEXT = {
     pipeline: 'Pipeline overview', pipelineValue: 'Open pipeline value',
     kpi: ['Open opportunities', 'Contract review', 'Awaiting seal', 'Invoice to issue'],
     pill: 'Open pipeline value  NT$48.6M', statusPill: 'Contract review 4 · Awaiting seal 2 · Invoice to issue 3',
-    win: 'Win probability', best: 'Highest win rate',
-    suggest: 'Suggested updates', dialogTitle: 'Suggested update', dialogBody: 'Tech company · Stage → Contract review', skip: 'Skip', confirm: 'Confirm', applied: '✓ Update applied',
-    invoice: 'Invoice tracking', week: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
-    paid: '✓ Tech company · Instalment 1 · Paid', issued: '✓ Logistics company · Instalment 1 · Issued',
-    processing: 'Preparing…', reports: 'Weekly · Monthly', checklist: ['Weekly summary', 'Monthly: 4 groups', 'Ready to export'],
+    win: 'Win probability', followUp: 'Needs follow-up', cardStage: 'Awaiting seal · Win probability',
+    stages: ['Awaiting seal', 'Contract review', 'Negotiation', 'Proposal'], kpiCards: [['Open opportunities', 23, 'blue'], ['Contract review', 4, 'amber'], ['Awaiting seal', 2, 'lavender'], ['Invoice to issue', 3, 'mint']],
+    copyEmail: 'Copy email', downloadPpt: 'Download PPT',
+    suggest: 'Suggested updates', dialogTitle: 'Suggested update', dialogBody: 'Tech company · Stage → Contract review', skip: 'Skip', confirm: 'Confirm', applied: 'Updates applied',
+    updTitle: 'Ready to update', updCount: '3', updRows: [['Tech company', 'Stage → Contract review'], ['Biotech company', 'Meeting update'], ['Logistics company', 'New order delivery update']], applyAll: 'Apply all', appliedSub: '3 deals updated',
+    invoice: 'Invoice tracking', month: 'December', week: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+    inst: [
+      { pill: 'Issued', date: '12/08', line: 'Logistics company · Instalment 3', day: 8, tone: 'mint' },
+      { pill: 'Requested', date: '12/16', line: 'Biotech company · Instalment 1', day: 16, tone: 'blue' },
+      { pill: 'To issue', date: '12/22', line: 'Tech company · Instalment 2', day: 22, tone: 'amber' },
+    ],
+    warnPill: 'Won, no schedule', warnCo: 'Manufacturing company', warnLine: 'Won 12/18, no schedule yet', tileDay: '18', tileCo: 'Manufacturing company',
+    paid: 'Tech company · Instalment 1 · Paid', issued: 'Logistics company · Instalment 1 · Issued',
+    processing: 'Preparing…', reports: 'Weekly · Monthly', funnelTitle: 'Sales funnel', prioLegend: ['High', 'Mid', 'Low'], funnelStages: ['Leads', 'Needs', 'Proposal', 'Negotiation', 'Contract', 'Sealing'], dealsUnit: 'deals', genWeekly: 'Generate weekly', genMonthly: 'Generate monthly', slideTitle: 'APAC Pipeline Review · December', downloadDeck: 'Download deck', dlDone: 'Download complete', checklist: ['Weekly summary', 'Monthly: 4 groups', 'Ready to export'],
     deals: ['Tech company', 'Biotech company', 'Logistics company'],
     legend: [['Open opportunities', 23], ['Contract review', 4], ['Awaiting seal', 2], ['Invoice to issue', 3]],
   },
@@ -52,14 +71,101 @@ const SHOTS = [
   { p: [5.0, 7.4, 6.9], t: [0.85, 0.95, -0.95] },   // 04 high angle over calendar and cards
   { p: [3.0, 2.9, 7.2], t: [0.9, 1.6, -1.6] },    // 05 close push on the report board
 ];
-const MOVE = 1.5;
+const FIXED = { p: [3.6, 3.3, 7.4], t: [1.0, 1.6, -1.9] }; // review v2: one fixed camera for all five scenarios
+const CATS = ['High Probability', 'Opportunities to Act', 'Opportunities to Pursue', 'Closed Won']; // 05: product category names (English as written)
+const CAT_COUNTS = [3, 2, 2, 1];
+const MOVE = 2.2;
+// 05 only: camera moves (seconds). pushed = ~10% closer to the board; final = slightly pulled back and reframed right.
+const CAM5 = {
+  push: [7.2, 9.0],
+  back: [11.5, 13.0],
+  pushed: { p: [3.25, 3.15, 6.65], t: [0.95, 1.65, -1.95] },
+  final: { p: [3.75, 3.35, 7.75], t: [1.15, 1.6, -1.9] },
+}; // review v2: slow opening transition between scenarios (longer than the old 1.5 s)
 const ZOOM0 = { p: [2.82, 3.61, 3.25], t: [-0.35, 1.55, -2.0] }; // 01 close-up on the board
 const ZOOM_PIE = { p: [5.3, 3.0, 2.9], t: [2.3, 1.15, -2.2] }; // 01 close-up on the pie + legend
 // Scenario 01 beats, in seconds (whole scenario is 8 s).
 const B0 = {
   toBoard: [.4, 1.5], count: 1.5, landed: 2.6, nod: [2.7, 3.35], pointBoard: [2.0, 3.3],
-  toPie: [3.1, 4.4], pie: 3.6, legend: 4.8, pointPie: [4.5, 5.8], nod2: [4.9, 5.5],
+  toPie: [3.1, 4.4], pie: 3.6, legend: 4.8, cards: [2.6, 3.1, 3.6, 4.1], pointPie: [4.5, 5.8], nod2: [4.9, 5.5],
   toWide: [5.9, 7.2], hop: 7.2,
+};
+// Scenario 02 beats, in seconds (whole scenario is 8 s).
+const B1 = {
+  toLow: [.3, 1.3],    // start pose → low three-quarter on the board from the left
+  grow: [.4, 2.6],    // bars grow from 0
+  dolly: [3.4, 4.6],   // camera dollies right along the bars, rises a little
+  card: 3.0,          // right card 「需要跟進」 (after the dolly settles, so the card is never cut by the frame edge)
+  nod1: [3.3, 3.95], nod2: [5.1, 5.7],
+  point: [4.9, 6.3],
+  toEnd: [6.4, 7.6],   // pull back to the 02 end framing (not the 01 wide shot)
+  hop: 7.4,
+};
+// 02 camera poses: position → target.
+const C2 = {
+  start: { p: [6.9, 2.05, 6.9], t: [1.0, 1.55, -1.6] },    // low, right-side three-quarter, closer (opposite side from 01's push-in)
+  low: { p: [1.3, 1.7, 7.0], t: [-.15, 1.6, -2.25] },    // low, near the robot, looking at the board from the left
+  dolly: { p: [3.4, 2.35, 5.9], t: [.55, 1.75, -2.25] }, // moved right along the bars
+  end: { p: [4.3, 2.3, 6.9], t: [.95, 1.65, -1.6] },    // medium, eye-level end framing: board + flag + right card + robot
+};
+// Scenario 03 beats, in seconds (whole scenario is 8 s).
+const B2 = {
+  fly: [0.0, 2.4],       // k1: envelopes fly in and settle into the 8-slot grid
+  glow: [2.5, 3.7],      // k2: 3 envelopes turn amber and glow
+  dialog: 2.9,           // k2: 「可更新 3 筆」 dialog pops in
+  cursor: [3.3, 3.6, 4.4],// cursor fades in 3.3–3.6, moves 3.6–4.4 onto 「全部套用」
+  click: 4.6,            // click
+  dialogOut: [5.1, 5.4],
+  done: [5.3, 5.9],      // k3: envelopes fade, big mint check
+  applied: 5.8,          // k3: right card 「更新套用完成」
+  descend: [.3, 1.8],    // camera: high left three-quarter → descending toward the board
+  toDialog: [2.3, 3.3],  // camera: glide toward the dialog on the right (settled before the dialog pops in)
+  toEnd: [6.0, 7.4],     // camera: rise and pull back to the 03 end framing
+  look: [.3, 1.4], nod1: [2.5, 3.15], point: [3.7, 5.1], nod2: [5.9, 6.5], hop: 7.4,
+};
+const C3 = {
+  start: { p: [-.6, 6.3, 7.4], t: [.5, 1.2, -1.3] },   // high, three-quarter from the left
+  mid: { p: [2.2, 4.3, 7.6], t: [.8, 1.5, -1.8] },    // descended, facing the board, wide enough for envelopes flying in
+  dialog: { p: [4.4, 3.1, 6.6], t: [1.2, 1.45, -2.1] }, // closer, toward the dialog on the right, dialog fully in frame
+  end: { p: [5.9, 3.9, 8.3], t: [1.0, 1.35, -1.3] },   // pulled back and up, from the right
+};
+// Scenario 04 beats, in seconds (whole scenario is 8 s).
+const B3 = {
+  pull: [.6, 2.4],       // camera: close on the calendar → pull back, revealing the room and the right wall
+  cards: [2.7, 3.05, 3.4], // k2: three instalment cards pop in one by one (camera already settled)
+  cardsOut: [5.0, 5.35],
+  tile: [5.3, 6.0],      // k3: cell 18 grows into a glowing flat tile 「18 / 製造公司」
+  bell: 5.55,            // k3: clay alarm bell pops in on the tile's upper-right corner and rings
+  ring: [5.7, 6.9],      // bell swing: a few quick cycles, then a gentle wobble that settles
+  startle: [5.75, 6.15], // robot: small startled hop when the bell starts ringing
+  warn: 5.6,             // k3: warning card on the right
+  toEnd: [6.3, 7.6],     // camera: ease back a little and lower to the 04 end framing
+  look: [.2, 1.2], nod1: [3.8, 4.4], point: [5.5, 6.9], nod2: [6.1, 6.7], back: [6.9, 7.7], hop: 7.4,
+};
+const C4 = {
+  start: { p: [2.6, 3.4, 2.0], t: [.15, 1.8, -2.3] },  // close on the calendar, slightly high, from the right
+  room: { p: [4.0, 4.7, 5.9], t: [1.2, 1.75, -1.9] },    // pulled back and up: board + robot + right wall
+  end: { p: [3.8, 4.4, 6.3], t: [1.2, 1.7, -1.9] },    // high three-quarter, eased back slightly
+};
+// Scenario 05 beats, in seconds (whole scenario is 16 s; hold from 11.4 s to 16 s).
+const B4 = {
+  title: .4,               // board title 「銷售漏斗」
+  grow: .6,                // funnel bar i grows from grow + i * .25 (1 s each), left to right
+  morph: [3.2, 3.9],       // bars morph into stacks of deal cards (one per deal)
+  stackNums: 4.2,          // big 「N 筆」 above each stack
+  colour: 4.8,             // cards coloured by priority (高 amber / 中 blue / 低 lavender)
+  legend: 5.3,             // legend 高 / 中 / 低
+  btns: 6.4,               // two buttons at the bottom of the board: 「產生週報」「產生月報」
+  cur1: [6.4, 6.5, 6.95, 7.3, 7.6], click1: 7.0, // cursor in, move, arrive, fade out; click on 「產生月報」
+  toSlide: [7.2, 7.7],     // stacks + buttons fade out
+  slideIn: [7.4, 7.9],     // slide 「APAC Pipeline Review・12 月」 with four columns appears
+  fly: 7.9, flyStep: .07, flyDur: .75, // 23 coloured cards fly into the column of their colour
+  mint: 8.6,               // one mint card enters Closed Won
+  lostGrey: 9.6, lostX: 9.7, lostDrop: [10.0, 10.5],
+  scroll: [10.7, 11.7],    // slide content scrolls up, revealing 「下載簡報」 at the bottom of the board
+  cur2: [11.7, 11.8, 12.0], click2: 12.0,
+  done: 12.45,             // right wall: white card, presentation icon + drawn check + 「下載完成」 (holds to 17 s)
+  look: [.4, 1.2], nod1: [3.0, 3.6], point: [7.8, 10.2], nod2: [10.6, 11.1], back: [12.0, 12.8], hop: 12.6,
 };
 const smoother = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10));
 const swin = (t, [a, b]) => smoother((t - a) / (b - a)); // seconds the camera takes to glide to a new shot
@@ -84,11 +190,20 @@ function text(ctx, s, x, y, size, color, { weight = 500, align = 'left', alpha =
   ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
   ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillText(s, x, y); ctx.restore();
 }
-function fit(ctx, s, w, h, max, color, weight = 600) {
+function fit(ctx, s, w, h, max, color, weight = 700) {
   // Centre one line in a pill, shrinking the type until it fits.
   let size = max; ctx.font = `${weight} ${size}px ${FONT}`;
   while (size > 18 && ctx.measureText(s).width > w - 110) { size -= 2; ctx.font = `${weight} ${size}px ${FONT}`; }
   text(ctx, s, w / 2, h / 2 + size * .3 - 6, size, color, { weight, align: 'center' });
+}
+function btnLabel(ctx, s, cx, cy, size, color, maxW) {
+  // Button label: one line when it fits, otherwise two balanced lines (English).
+  ctx.font = '700 ' + size + 'px ' + FONT;
+  if (ctx.measureText(s).width <= maxW) { text(ctx, s, cx, cy + size * .34, size, color, { weight: 700, align: 'center' }); return; }
+  const ws = s.split(' '); let best = 1, bd = Infinity;
+  for (let k = 1; k < ws.length; k++) { const d = Math.abs(ctx.measureText(ws.slice(0, k).join(' ')).width - ctx.measureText(ws.slice(k).join(' ')).width); if (d < bd) { bd = d; best = k; } }
+  text(ctx, ws.slice(0, best).join(' '), cx, cy - size * .12, size, color, { weight: 700, align: 'center' });
+  text(ctx, ws.slice(best).join(' '), cx, cy + size * .98, size, color, { weight: 700, align: 'center' });
 }
 function check(ctx, cx, cy, s, color, width) {
   ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -105,9 +220,13 @@ function envelope(ctx, cx, cy, w, h, alpha = 1, color = C.blue) {
 function useCanvas(w, h) {
   const made = useMemo(() => {
     const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    // review v2: draw at 2x resolution and keep mipmaps + anisotropy so text edges stay crisp
+    const SS = 2; canvas.width = w * SS; canvas.height = h * SS;
+    const ctx = canvas.getContext('2d'); ctx.scale(SS, SS);
     const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 8;
-    return { canvas, ctx: canvas.getContext('2d'), texture };
+    texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 16;
+    texture.generateMipmaps = true; texture.minFilter = THREE.LinearMipmapLinearFilter; texture.magFilter = THREE.LinearFilter;
+    return { canvas, ctx, texture };
   }, [w, h]);
   useEffect(() => () => made.texture.dispose(), [made]);
   return made;
@@ -118,106 +237,426 @@ const BW = 1600, BH = 920;
 function drawBoard(ctx, scenario, t, L) {
   ctx.clearRect(0, 0, BW, BH);
   ctx.fillStyle = C.slate; ctx.fillRect(0, 0, BW, BH);
-  const title = (s) => text(ctx, s, 90, 125, 58, '#d4dce6', { weight: 600 });
+  const title = (s) => text(ctx, s, 90, 125, 58, '#d4dce6', { weight: 700 });
   if (scenario === 0) {
-    // 01 storyboard: title, one wide empty slot, then NT$48.6M counts up into it.
-    text(ctx, L.pipeline, 90, 170, 120, '#d4dce6', { weight: 600 });
+    // review v2 01: the board holds only the big number NT$48.6M (no title, no charts). The other four homepage
+    // numbers are on front-facing white cards on the right wall.
     const slot = 1 - win(t, B0.count - .25, B0.count + .2);
     if (slot > 0) {
       ctx.save(); ctx.globalAlpha = slot;
-      ctx.fillStyle = '#6b7686'; rr(ctx, 90, 300, 1420, 330, 44); ctx.fill();
-      ctx.fillStyle = '#e8edf2'; rr(ctx, 750, 458, 100, 16, 8); ctx.fill();
+      ctx.fillStyle = '#6b7686'; rr(ctx, 300, 370, 1000, 180, 44); ctx.fill();
+      ctx.fillStyle = '#e8edf2'; rr(ctx, 750, 452, 100, 16, 8); ctx.fill();
       ctx.restore();
     }
     const k = win(t, B0.count, B0.landed);
     if (k > 0) {
       const glow = win(t, B0.landed - .1, B0.landed + .25) * (1 - win(t, B0.landed + .5, B0.landed + 1.4));
       ctx.save(); ctx.shadowColor = 'rgba(227,165,96,.85)'; ctx.shadowBlur = 60 * glow;
-      text(ctx, `NT$${(48.6 * k).toFixed(1)}M`, 90, 580, 280, C.amber, { weight: 700, alpha: Math.min(1, k * 4) });
+      text(ctx, 'NT$' + (48.6 * k).toFixed(1) + 'M', BW / 2, 590, 300, C.amber, { weight: 700, align: 'center', alpha: Math.min(1, k * 4) });
       ctx.restore();
     }
   } else if (scenario === 1) {
-    title(L.win);
-    const deals = [[L.deals[0], 90, C.amber], [L.deals[1], 60, C.blue], [L.deals[2], 40, C.mint]];
-    const startSlot = [1, 2, 0], slots = [400, 800, 1200];
-    const grow = win(t, 1.8, 3.6), sort = win(t, 3.4, 4.7);
-    const pulse = t > 5 ? (Math.sin((t - 5) * 4) * .5 + .5) : 0;
-    ctx.strokeStyle = '#56637400'; ctx.fillStyle = '#4b5767'; ctx.fillRect(160, 790, 1280, 6);
-    deals.forEach(([name, p, color], i) => {
-      const x = mix(slots[startSlot[i]], slots[i], sort);
-      const h = mix(70, 560 * p / 100, grow);
-      ctx.fillStyle = lerpColor(C.blue, color, grow);
-      rr(ctx, x - 115, 790 - h, 230, h, 22); ctx.fill();
-      if (i === 0 && pulse) { ctx.save(); ctx.globalAlpha = .25 + pulse * .45; ctx.strokeStyle = '#ffe2bd'; ctx.lineWidth = 8; rr(ctx, x - 125, 780 - h, 250, h + 10, 26); ctx.stroke(); ctx.restore(); }
-      if (grow > .02) text(ctx, `${Math.round(p * grow)}%`, x, 760 - h, 64, '#f2f5f8', { weight: 700, align: 'center', alpha: Math.min(1, grow * 2) });
-      text(ctx, name, x, 862, 40, '#c3cdd9', { align: 'center' });
+    // 02 (product spec): four 成交機率 bars sorted high → low, heights proportional to the probability:
+    // 待用印 90% / 合約審閱 75% / 議價協商 60% / 提案報價 40%. Labels are two lines (stage / percent) so they never overlap;
+    // English stage names wider than a slot are wrapped onto two lines.
+    const deals = [[L.stages[0], 90, C.amber], [L.stages[1], 75, C.lavender], [L.stages[2], 60, C.blue], [L.stages[3], 40, C.mint]];
+    const slots = [260, 620, 980, 1340];
+    const grow = win(t, B1.grow[0], B1.grow[1]);
+    const glow = win(t, B1.card, B1.card + .3) * (1 - .55 * win(t, B1.card + .9, B1.card + 1.8));
+    ctx.fillStyle = '#4b5767'; ctx.fillRect(140, 800, 1320, 6);
+    const FS = 72, MAXW = 340;
+    deals.forEach(([stage, p, color], i) => {
+      const x = slots[i];
+      const full = 480 * p / 100, h = full * grow;
+      if (h > 1) {
+        ctx.save(); rr(ctx, x - 100, 800 - full, 200, full, 22); ctx.clip();
+        ctx.fillStyle = lerpColor(C.blue, color, grow);
+        ctx.fillRect(x - 100, 800 - h, 200, h); ctx.restore();
+      }
+      if (i === 0 && glow > 0) {
+        ctx.save(); ctx.globalAlpha = glow; ctx.shadowColor = 'rgba(227,165,96,.9)'; ctx.shadowBlur = 50 * glow;
+        ctx.strokeStyle = '#ffe2bd'; ctx.lineWidth = 8; rr(ctx, x - 110, 790 - h, 220, h + 10, 26); ctx.stroke(); ctx.restore();
+      }
+      ctx.font = `700 ${FS}px ${FONT}`;
+      let lines = [stage];
+      if (ctx.measureText(stage).width > MAXW && stage.includes(' ')) {
+        const ws = stage.split(' '); let best = 0, bd = Infinity;
+        for (let k = 1; k < ws.length; k++) { const d = Math.abs(ctx.measureText(ws.slice(0, k).join(' ')).width - ctx.measureText(ws.slice(k).join(' ')).width); if (d < bd) { bd = d; best = k; } }
+        lines = [ws.slice(0, best).join(' '), ws.slice(best).join(' ')];
+      }
+      lines.push(Math.round(p * grow) + '%');
+      const a = Math.min(1, .35 + grow);
+      lines.forEach((ln, j) => text(ctx, ln, x, 770 - h - (lines.length - 1 - j) * 78, FS, '#f2f5f8', { weight: 700, align: 'center', alpha: a }));
     });
   } else if (scenario === 2) {
-    title(L.suggest);
-    const xs = [400, 800, 1200];
-    xs.forEach((x, i) => {
-      let a = 1;
-      if (i === 1) a = 1 - win(t, 2.5, 2.85);
-      else a = mix(1, .38, win(t, 5.2, 5.9));
-      envelope(ctx, x, 470, 280, 190, a);
-      ctx.save(); ctx.globalAlpha = a * .8; ctx.fillStyle = '#5b6878';
-      rr(ctx, x - 110, 620, 220, 16, 8); ctx.fill(); rr(ctx, x - 110, 656, 150, 16, 8); ctx.fill(); ctx.restore();
-    });
+    // 03 storyboard: k1 envelopes fly in → k2 eight envelopes, three glowing amber → k3 big mint check.
+    const cols = [290, 630, 970, 1310], rows = [300, 620], ew = 250, eh = 172;
+    const hot = new Set([1, 4, 7]);
+    const done = win(t, B2.done[0], B2.done[1]);
+    if (done < 1) {
+      let n = 0;
+      rows.forEach((cy, r) => cols.forEach((cx, c) => {
+        const i = n++;
+        const k = win(t, B2.fly[0] + i * .17, B2.fly[0] + 1.1 + i * .17);
+        if (k <= 0) return;
+        const x = mix(1780, cx, k), y = mix(cy + (r ? 160 : -160), cy, k);
+        const g = hot.has(i) ? win(t, B2.glow[0] + (i % 3) * .18, B2.glow[0] + .45 + (i % 3) * .18) : 0;
+        ctx.save(); ctx.globalAlpha = Math.min(1, k * 2) * (1 - done);
+        if (g > 0) { ctx.shadowColor = 'rgba(227,165,96,.95)'; ctx.shadowBlur = 46 * g; }
+        envelope(ctx, x, y, ew, eh, 1, lerpColor(C.blue, C.amber, g));
+        ctx.restore();
+      }));
+    }
+    if (done > 0) {
+      const k = pop(t, B2.done[0] + .1, .55);
+      ctx.save(); ctx.globalAlpha = Math.min(1, done * 1.5);
+      ctx.translate(BW / 2, BH / 2 + 10); ctx.scale(Math.max(.001, k), Math.max(.001, k));
+      ctx.shadowColor = 'rgba(143,207,174,.8)'; ctx.shadowBlur = 50;
+      ctx.fillStyle = C.mint; ctx.beginPath(); ctx.arc(0, 0, 210, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      check(ctx, 0, 6, 210, '#ffffff', 34);
+      ctx.restore();
+    }
   } else if (scenario === 3) {
-    title(L.invoice);
-    const x0 = 120, y0 = 200, cw = 196, ch = 120, gap = 12;
-    L.week.forEach((d, i) => text(ctx, d, x0 + i * (cw + gap) + cw / 2, y0 + 10, 30, '#93a3b6', { align: 'center' }));
-    const lit = { 8: [C.mint, 2.2], 15: [C.amber, 2.8], 20: [C.mint, 3.4], 27: [C.amber, 4.0] };
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) {
-      const day = r * 7 + c - 1; const x = x0 + c * (cw + gap), y = y0 + 34 + r * (ch + gap);
-      const on = lit[day]; const k = on ? win(t, on[1], on[1] + .45) : 0;
-      ctx.fillStyle = on ? lerpColor(C.slateCell, on[0], k) : C.slateCell;
+    // review v2 04: calendar without date digits or weekday labels; the card days 8/16/22 are marked by colour only;
+    // k3: cell 18 grows into a glowing tile 「18 / 製造公司」 (key day, big).
+    const cols = 7, x0 = 110, y0 = 120, cw = 186, ch = 136, gx = 14, gy = 14;
+    const cell = (day) => { const i = day + 1; return [x0 + (i % cols) * (cw + gx), y0 + Math.floor(i / cols) * (ch + gy)]; };
+    const marks = { 8: C.mint, 16: C.blue, 22: C.amber };
+    const tile = win(t, B3.tile[0], B3.tile[1]);
+    for (let day = 1; day <= 31; day++) {
+      const [x, y] = cell(day);
+      const ci = L.inst.findIndex((c) => c.day === day);
+      const mk = ci >= 0 ? win(t, B3.cards[ci] + .1, B3.cards[ci] + .5) : 0;
+      ctx.fillStyle = mk > 0 ? lerpColor(C.slateCell, marks[day], mk * .9) : C.slateCell;
       rr(ctx, x, y, cw, ch, 16); ctx.fill();
-      if (day >= 1 && day <= 31) text(ctx, String(day), x + 18, y + 42, 30, k > .5 ? '#ffffff' : '#aab6c4', { weight: k > .5 ? 700 : 400 });
-      if (on && k > .6) { ctx.save(); ctx.globalAlpha = (k - .6) / .4; ctx.fillStyle = '#ffffffcc'; rr(ctx, x + 18, y + 72, cw - 70, 14, 7); ctx.fill(); ctx.restore(); }
+    }
+    if (tile > 0) {
+      const [x, y] = cell(18);
+      const k = pop(t, B3.tile[0], .7);
+      const w = mix(cw, 330, k), h = mix(ch, 290, k);
+      const cx = x + cw / 2, cy = y + ch / 2;
+      ctx.save(); ctx.globalAlpha = Math.min(1, tile * 2);
+      ctx.shadowColor = 'rgba(232,120,104,.85)'; ctx.shadowBlur = 60 * tile;
+      rr(ctx, cx - w / 2, cy - h / 2, w, h, 34); ctx.fillStyle = '#fdf3f0'; ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 8; ctx.strokeStyle = CORAL; ctx.stroke();
+      ctx.restore();
+      if (k > .35) {
+        const a2 = Math.min(1, (k - .35) / .4);
+        text(ctx, L.tileDay, cx, cy + 8, 120, CORAL_INK, { weight: 700, align: 'center', alpha: a2 });
+        text(ctx, L.tileCo, cx, cy + 96, 76, C.ink, { weight: 700, align: 'center', alpha: a2 });
+      }
     }
   } else {
-    const a = 1 - win(t, 2.35, 2.7), b = win(t, 2.5, 3.0);
-    if (a > 0) {
-      ctx.save(); ctx.globalAlpha = a;
-      text(ctx, L.processing, BW / 2, 420, 68, '#e2e8ef', { weight: 600, align: 'center' });
-      ctx.fillStyle = '#4f5b6b'; rr(ctx, 400, 490, 800, 26, 13); ctx.fill();
-      ctx.fillStyle = C.blue; rr(ctx, 400, 490, 26 + 774 * win(t, .15, 2.4), 26, 13); ctx.fill();
+    // 05 (priority revision, 16 s): 銷售漏斗 amount bars (big amount on top, stage name below; no small count)
+    // → new screen: bars morph into stacks of deal cards (one card per deal, big 「N 筆」), cards coloured by priority
+    //   (高 amber / 中 blue / 低 lavender) with a legend → bottom buttons 「產生週報」/「產生月報」 (月報 clicked)
+    // → slide 「APAC Pipeline Review・12 月」: cards fly into the column of their colour, one mint card into Closed Won,
+    //   one 流失 card turns grey with an X and drops out. No count numbers on the slide.
+    const amounts = [8.2, 12.6, 10.4, 7.8, 5.6, 4.0], counts = [6, 5, 4, 3, 3, 2]; // sum 48.6M / 23 deals
+    const prio = [2, 2, 1, 0, 0, 0]; // per stage: 0 高 → High Probability, 1 中 → Opportunities to Act, 2 低 → Opportunities to Pursue
+    const n6 = 6, bw = 160, bgap = 96, bx0 = (BW - (n6 * bw + (n6 - 1) * bgap)) / 2, base = 610, unit = 330 / 12.6;
+    const cols = [C.amber, C.blue, C.lavender, C.mint];
+    const PC = [C.amber, C.blue, C.lavender];
+    const toSlide = win(t, B4.toSlide[0], B4.toSlide[1]);
+    const stackBottom = 596, ch = 54, cp = 58, cardW = 210;
+    const cardRect = (i, j) => [bx0 + i * (bw + bgap) + (bw - cardW) / 2, stackBottom - (j + 1) * cp + (cp - ch), cardW, ch];
+    const drawDeal = (x, y, w, h, fill, tint, alpha, dots = 0, dotA = 1, dotCol = '#303945') => {
+      if (alpha <= 0) return;
+      const s = h / 92;
+      ctx.save(); ctx.globalAlpha *= alpha;
+      ctx.fillStyle = fill; rr(ctx, x, y, w, h, 16 * s + 4); ctx.fill();
+      {
+        ctx.fillStyle = tint; rr(ctx, x + 16 * s, y + h * .25, h * .5, h * .5, 10 * s); ctx.fill();
+        ctx.fillStyle = lerpColor(tint, '#ffffff', .35); rr(ctx, x + h * .5 + 30 * s, y + h * .30, Math.max(10, w - h * .5 - 60 * s), Math.max(6, h * .15), 6); ctx.fill();
+        ctx.fillStyle = '#ffffff'; rr(ctx, x + h * .5 + 30 * s, y + h * .58, Math.max(8, (w - h * .5 - 60 * s) * .6), Math.max(5, h * .12), 5); ctx.fill();
+      }
+      ctx.restore();
+    };
+    const neutralFill = lerpColor(C.blue, '#ffffff', .55);
+    if (toSlide < 1) {
+      ctx.save(); ctx.globalAlpha = 1 - toSlide;
+      const ta = win(t, B4.title, B4.title + .4);
+      text(ctx, L.funnelTitle, L.dealsUnit === 'deals' ? 70 : BW / 2, 92, 76, '#f2f5f8', { weight: 700, align: L.dealsUnit === 'deals' ? 'left' : 'center', alpha: ta });
+      const barsA = 1 - win(t, B4.morph[0], B4.morph[0] + .35);
+      if (barsA > 0) { ctx.save(); ctx.globalAlpha *= barsA; ctx.fillStyle = '#4b5767'; ctx.fillRect(bx0 - 30, base, n6 * bw + (n6 - 1) * bgap + 60, 6); ctx.restore(); }
+      for (let i = 0; i < n6; i++) {
+        const g = win(t, B4.grow + i * .25, B4.grow + i * .25 + 1);
+        const x = bx0 + i * (bw + bgap), cx = x + bw / 2, full = amounts[i] * unit, h = full * g;
+        if (h > 1 && barsA > 0) { ctx.save(); ctx.globalAlpha *= barsA; ctx.fillStyle = C.blue; rr(ctx, x, base - h, bw, h, 18); ctx.fill(); ctx.restore(); }
+        const na = Math.min(1, Math.max(0, (g - .6) * 2.5)) * (1 - win(t, B4.morph[0], B4.morph[0] + .3));
+        if (na > 0) text(ctx, amounts[i].toFixed(1) + 'M', cx, base - full - 26, 76, '#f2f5f8', { weight: 700, align: 'center', alpha: na });
+        const st = L.funnelStages[i], lines = Array.isArray(st) ? st : [st];
+        lines.forEach((ln, j) => text(ctx, ln, cx, base + 88 + j * 64 + (L.dealsUnit === 'deals' && i % 2 === 1 ? 56 : 0), 58, '#d4dce6', { weight: 500, align: 'center', alpha: ta }));
+      }
+      if (t >= B4.morph[0]) {
+        for (let i = 0; i < n6; i++) {
+          const x = bx0 + i * (bw + bgap), cx = x + bw / 2, full = amounts[i] * unit;
+          const col = win(t, B4.colour + i * .12, B4.colour + i * .12 + .45);
+          for (let j = 0; j < counts[i]; j++) {
+            const m = win(t, B4.morph[0] + i * .06 + j * .05, B4.morph[1] + i * .06 + j * .05);
+            if (m <= 0) continue;
+            const [tx, ty, w, hh] = cardRect(i, j);
+            const sy = base - full + (counts[i] - 1 - j) * (full / counts[i]);
+            const px = mix(x, tx, m), py = mix(sy, ty, m), pw = mix(bw, w, m), ph = mix(Math.max(8, full / counts[i] - 6), hh, m);
+            const fill = lerpColor(neutralFill, lerpColor(PC[prio[i]], '#ffffff', .55), col);
+            const tint = lerpColor(C.blue, PC[prio[i]], col);
+            drawDeal(px, py, pw, ph, fill, tint, Math.min(1, m * 3));
+          }
+          const da = win(t, B4.colour + i * .12, B4.colour + i * .12 + .45);
+          if (da > 0) {
+            // priority dots in the stage column header area: high 3, mid 2, low 1 (drawn circles, column colour)
+            const n = 3 - prio[i], dr = 17, dg = 14;
+            const tot = n * 2 * dr + (n - 1) * dg;
+            ctx.save(); ctx.globalAlpha *= da; ctx.fillStyle = PC[prio[i]];
+            for (let d = 0; d < n; d++) { ctx.beginPath(); ctx.arc(cx - tot / 2 + dr + d * (2 * dr + dg), 160, dr, 0, Math.PI * 2); ctx.fill(); }
+            ctx.restore();
+          }
+          const ca = win(t, B4.stackNums + i * .08, B4.stackNums + i * .08 + .35);
+          if (ca > 0) {
+            const topY = stackBottom - counts[i] * cp;
+            const sc = .7 + .3 * ca;
+            ctx.save(); ctx.globalAlpha *= ca; ctx.translate(cx, topY - 34); ctx.scale(sc, sc);
+            text(ctx, counts[i] + (L.dealsUnit === '筆' ? ' 筆' : ''), 0, 0, 84, '#f2f5f8', { weight: 700, align: 'center' });
+            ctx.restore();
+          }
+        }
+        const la = win(t, B4.legend, B4.legend + .4);
+        if (la > 0) {
+          // dot legend: ●●● 高  ●● 中  ● 低
+          const labels = L.prioLegend, size = 58, dr = 13, dg = 9;
+          ctx.save(); ctx.font = '700 ' + size + 'px ' + FONT;
+          const dotsW = (k) => { const n = 3 - k; return n * 2 * dr + (n - 1) * dg; };
+          const items = labels.map((lb, k) => ({ lb, k, w: dotsW(k) + 16 + ctx.measureText(lb).width }));
+          const gapL = 56, total = items.reduce((acc, it) => acc + it.w, 0) + gapL * 2;
+          let lx = BW - 70 - total; const ly = 92;
+          ctx.globalAlpha *= la;
+          items.forEach((it) => {
+            const n = 3 - it.k;
+            ctx.fillStyle = '#f2f5f8';
+            for (let d = 0; d < n; d++) { ctx.beginPath(); ctx.arc(lx + dr + d * (2 * dr + dg), ly - 20, dr, 0, Math.PI * 2); ctx.fill(); }
+            text(ctx, it.lb, lx + dotsW(it.k) + 16, ly, size, '#f2f5f8', { weight: 700 });
+            lx += it.w + gapL;
+          });
+          ctx.restore();
+        }
+      }
+      const ba = win(t, B4.btns, B4.btns + .35);
+      if (ba > 0) {
+        const pressed = t >= B4.click1 && t < B4.click1 + .35;
+        const by = 806, bh = 100, w1 = 520, w2 = 560, gp = 56, x1 = BW / 2 - (w1 + w2 + gp) / 2, x2 = x1 + w1 + gp;
+        const btn = (x, w, label, primary) => {
+          const dy = primary && pressed ? 12 : 0;
+          ctx.save(); ctx.globalAlpha *= ba;
+          if (!(primary && pressed)) { ctx.save(); ctx.translate(0, 5); ctx.fillStyle = primary ? '#0f151d' : '#111820'; rr(ctx, x, by + 8, w, bh, 34); ctx.fill(); ctx.restore(); }
+          ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = primary && pressed ? 6 : 30; ctx.shadowOffsetY = primary && pressed ? 2 : 14;
+          rr(ctx, x, by + dy, w, bh, 34);
+          if (primary) { ctx.fillStyle = pressed ? '#33415a' : '#1b2430'; ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.lineWidth = 4; ctx.strokeStyle = pressed ? C.mint : '#8d9bb0'; ctx.stroke(); }
+          if (primary && pressed) { ctx.shadowBlur = 0; ctx.lineWidth = 6; ctx.strokeStyle = C.mint; ctx.stroke(); }
+          else if (!primary) { ctx.fillStyle = '#3a4655'; ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.lineWidth = 6; ctx.strokeStyle = '#d4dce6'; ctx.stroke(); }
+          ctx.restore();
+          ctx.save(); ctx.globalAlpha *= ba;
+          text(ctx, label, x + w / 2, by + dy + 66, 56, '#f2f5f8', { weight: 700, align: 'center' });
+          ctx.restore();
+        };
+        btn(x1, w1, L.genWeekly, false);
+        btn(x2, w2, L.genMonthly, true);
+        if (t >= B4.click1 && t < B4.click1 + .6) {
+          const r = win(t, B4.click1, B4.click1 + .6);
+          ctx.save(); ctx.globalAlpha *= ba * (1 - r); ctx.strokeStyle = C.mint; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.arc(x2 + w2 / 2 + 60, by + bh / 2 + 20, 30 + r * 90, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        }
+      }
       ctx.restore();
     }
-    if (b > 0) {
-      ctx.save(); ctx.globalAlpha = b;
-      title(L.reports);
-      // bar chart
-      ctx.fillStyle = '#4a5666'; rr(ctx, 90, 170, 760, 330, 22); ctx.fill();
-      [.45, .62, .5, .78, .66, .9].forEach((h, i) => {
-        const hh = 230 * h * win(t, 2.7 + i * .08, 3.5 + i * .08);
-        ctx.fillStyle = i === 5 ? C.amber : C.blue; rr(ctx, 140 + i * 115, 470 - hh, 70, hh, 12); ctx.fill();
-      });
-      // pie chart
-      ctx.fillStyle = '#4a5666'; rr(ctx, 890, 170, 620, 330, 22); ctx.fill();
-      const sweep = win(t, 2.8, 3.8) * Math.PI * 2; let start = -Math.PI / 2;
-      [[.35, C.blue], [.25, C.amber], [.2, C.lavender], [.2, C.mint]].forEach(([f, col]) => {
-        const end = Math.min(start + f * Math.PI * 2, -Math.PI / 2 + sweep);
-        if (end > start) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(1200, 335); ctx.arc(1200, 335, 125, start, end); ctx.closePath(); ctx.fill(); }
-        start += f * Math.PI * 2;
-      });
-      // checklist, ticking row by row and scrolling up as it fills
-      const ticks = [3.2, 4.0, 4.8];
-      const scroll = 40 * (1 - win(t, 3.0, 5.0));
-      L.checklist.forEach((s, i) => {
-        const y = 580 + i * 100 + scroll; const k = win(t, ticks[i], ticks[i] + .35); const show = win(t, ticks[i] - .5, ticks[i]);
-        ctx.save(); ctx.globalAlpha *= mix(.25, 1, show);
-        ctx.fillStyle = '#4a5666'; rr(ctx, 90, y - 40, 1420, 82, 18); ctx.fill();
-        ctx.fillStyle = k > 0 ? lerpColor('#5b6878', C.mint, k) : '#5b6878'; rr(ctx, 120, y - 22, 46, 46, 12); ctx.fill();
-        if (k > .2) check(ctx, 143, y + 1, 28, '#ffffff', 7);
-        text(ctx, s, 200, y + 14, 38, k > .5 ? '#f2f5f8' : '#a5b1bf', { weight: k > .5 ? 600 : 400 });
-        ctx.restore();
+    const cw = 384, gap = 12, cx0 = (BW - (4 * cw + 3 * gap)) / 2, top = 190, hdrB = 392;
+    const slideIn = win(t, B4.slideIn[0], B4.slideIn[1]);
+    const scr = swin(t, B4.scroll), SD = 320; // content scrolls up by SD
+    const clipTop = 160;
+    const dotN = [3, 2, 1];
+    if (slideIn > 0) {
+      ctx.save(); ctx.globalAlpha = slideIn;
+      ctx.beginPath(); ctx.rect(0, clipTop, BW, mix(BH, 734, scr) - clipTop); ctx.clip();
+      // columns + headers scroll with the content
+      cols.forEach((col, i) => {
+        const x = cx0 + i * (cw + gap), ty = top - SD * scr;
+        ctx.fillStyle = '#46525f'; rr(ctx, x, ty, cw, 2400, 28); ctx.fill();
+        ctx.fillStyle = col; rr(ctx, x + 24, ty, cw - 48, 14, 7); ctx.fill();
+        // column header text removed (2026-12-15 user request); accent bar, priority dots and spacing kept
+        if (i < 3) {
+          // priority dots under the column header: High 3, Act 2, Pursue 1; Closed Won none
+          const n = 3 - i, dr = 17, dg = 14;
+          const tot = n * 2 * dr + (n - 1) * dg;
+          ctx.fillStyle = col;
+          for (let d = 0; d < n; d++) { ctx.beginPath(); ctx.arc(x + cw / 2 - tot / 2 + dr + d * (2 * dr + dg), ty + 176, dr, 0, Math.PI * 2); ctx.fill(); }
+        }
       });
       ctx.restore();
+    }
+    // title stays pinned; repaint the strip above the clip so scrolled content never shows behind it
+    if (slideIn > 0) {
+      ctx.save(); ctx.globalAlpha = slideIn; ctx.fillStyle = C.slate; ctx.fillRect(0, 0, BW, clipTop); ctx.restore();
+      text(ctx, L.slideTitle, BW / 2, 120, 84, '#f2f5f8', { weight: 700, align: 'center', alpha: slideIn });
+    }
+    if (t >= B4.fly) {
+      const cgap = 14, chh = 88, pitch = chh + cgap;
+      const layout = (col, slot) => {
+        const x = cx0 + col * (cw + gap);
+        return [x + 40, hdrB + 10 + slot * pitch, cw - 80, chh];
+      };
+      const deals = [];
+      for (let i = 0; i < n6; i++) for (let j = 0; j < counts[i]; j++) deals.push([i, j]);
+      const slotOf = {}, used = [0, 0, 0];
+      deals.forEach(([i, j]) => { slotOf[i + ':' + j] = used[prio[i]]++; });
+      const lostKey = '4:' + (counts[4] - 1), lostSlot = slotOf[lostKey];
+      const dropK = win(t, B4.lostDrop[0], B4.lostDrop[1]);
+      const colCount = [used[0], used[1], used[2]];
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, clipTop, BW, mix(BH, 734, scr) - clipTop); ctx.clip();
+      let n = 0;
+      deals.forEach(([i, j]) => {
+        const col = prio[i], lost = i === 4 && j === counts[4] - 1;
+        const st = B4.fly + n * B4.flyStep; n++;
+        const k = win(t, st, st + B4.flyDur);
+        if (k <= 0) return;
+        const [sx, sy, sw, sh] = cardRect(i, j);
+        let slot = slotOf[i + ':' + j];
+        if (!lost && col === 0 && slot > lostSlot) slot -= dropK; // close the gap left by the 流失 card
+        const [tx, ty, tw, th] = layout(col, slot);
+        let px = mix(sx, tx, k), py = mix(sy, ty, k);
+        const pw = mix(sw, tw, k), ph = mix(sh, th, k);
+        let alpha = 1, grey = 0, x1 = 0, x2 = 0;
+        if (lost) {
+          grey = win(t, B4.lostGrey, B4.lostGrey + .25);
+          const d = dropK;
+          px -= 200 * win(d, 0, .5); py += 520 * d * d; alpha *= 1 - win(d, .4, 1);
+          x1 = win(t, B4.lostX, B4.lostX + .2); x2 = win(t, B4.lostX + .2, B4.lostX + .4);
+        }
+        py -= SD * scr;
+        if (alpha <= 0 || py > BH) return;
+        drawDeal(px, py, pw, ph, lerpColor(lerpColor(PC[col], '#ffffff', .55), '#d5d9df', grey), lerpColor(PC[col], '#aab3bf', grey), alpha);
+        if (x1 > 0) {
+          const mx = px + pw / 2, my = py + ph / 2, hw = Math.min(30, ph * .34);
+          ctx.save(); ctx.globalAlpha *= alpha;
+          ctx.strokeStyle = '#4b5767'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(mx - hw, my - hw); ctx.lineTo(mx - hw + 2 * hw * x1, my - hw + 2 * hw * x1); ctx.stroke();
+          if (x2 > 0) { ctx.beginPath(); ctx.moveTo(mx + hw, my - hw); ctx.lineTo(mx + hw - 2 * hw * x2, my - hw + 2 * hw * x2); ctx.stroke(); }
+          ctx.restore();
+        }
+      });
+      // more cards continue below the visible area (clipped at the board edge) so each column reads as a long list
+      const extra = [[0, 9], [1, 9], [2, 9], [3, 8]];
+      const landed = win(t, B4.fly + 22 * B4.flyStep + B4.flyDur - .3, B4.fly + 22 * B4.flyStep + B4.flyDur + .2);
+      extra.forEach(([col, m]) => {
+        const start = col === 3 ? 1 : colCount[col] - (col === 0 ? 1 : 0);
+        for (let e = 0; e < m; e++) {
+          const [x, y0, w, h] = layout(col, start + e);
+          const y = y0 - SD * scr;
+          if (y > BH || y + h < clipTop) continue;
+          if (col === 3) drawDeal(x, y, w, h, lerpColor(C.mint, '#ffffff', .55), C.mint, landed * slideIn);
+          else drawDeal(x, y, w, h, lerpColor(PC[col], '#ffffff', .55), PC[col], landed * slideIn);
+        }
+      });
+      const km = win(t, B4.mint, B4.mint + .8);
+      if (km > 0) {
+        const [tx, ty, tw, th] = layout(3, 0);
+        const px = mix(tx + 520, tx, km), py = mix(ty + 60, ty, km) - SD * scr;
+        drawDeal(px, py, tw, th, lerpColor(C.mint, '#ffffff', .55), C.mint, Math.min(1, km * 3) * slideIn);
+      }
+      ctx.restore();
+      // 「下載簡報」 button at the bottom of the slide content, revealed by the scroll
+      if (scr > 0) {
+        const pressed = t >= B4.click2 && t < B4.click2 + .35;
+        const bw2 = 560, bh2 = 104, bx = BW / 2 - bw2 / 2, byy = 1070 - SD * scr, dy = pressed ? 10 : 0;
+        ctx.save();
+        if (!pressed) { ctx.save(); ctx.fillStyle = '#0f151d'; rr(ctx, bx, byy + 8, bw2, bh2, 36); ctx.fill(); ctx.restore(); }
+        ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = pressed ? 6 : 30; ctx.shadowOffsetY = pressed ? 2 : 14;
+        rr(ctx, bx, byy + dy, bw2, bh2, 36); ctx.fillStyle = pressed ? '#33415a' : '#1b2430'; ctx.fill();
+        const doneBtn = t >= B4.done - .1;
+        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.lineWidth = pressed || doneBtn ? 6 : 4; ctx.strokeStyle = pressed || doneBtn ? C.mint : '#8d9bb0'; ctx.stroke();
+        const label = L.downloadDeck, size = 60;
+        ctx.font = '700 ' + size + 'px ' + FONT; const tw = ctx.measureText(label).width, icon = 56, gapI = 24;
+        const x0 = BW / 2 - (icon + gapI + tw) / 2, cy = byy + dy + bh2 / 2, ix = x0 + icon / 2;
+        // presentation icon: a small slide with a mini bar chart (drawn, replaces the download arrow)
+        ctx.strokeStyle = '#ffffff'; ctx.fillStyle = '#ffffff'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+        rr(ctx, ix - 28, cy - 22, 56, 40, 6); ctx.stroke();
+        ctx.fillRect(ix - 18, cy + 4, 8, 9); ctx.fillRect(ix - 5, cy - 4, 8, 17); ctx.fillRect(ix + 8, cy - 12, 8, 25);
+        ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(ix - 14, cy + 27); ctx.lineTo(ix + 14, cy + 27); ctx.stroke();
+        text(ctx, label, x0 + icon + gapI, cy + size * .34, size, '#ffffff', { weight: 700 });
+        if (t >= B4.click2 && t < B4.click2 + .6) {
+          const r = win(t, B4.click2, B4.click2 + .6);
+          ctx.globalAlpha = 1 - r; ctx.strokeStyle = C.mint; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.arc(bx + bw2 - 40, cy + 16, 30 + r * 90, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+      }
     }
   }
 }
+// Board screen mapping: canvas (BW×BH) → world. Board group at [0.15, 0, -2.3], screen plane 2.76 wide at local [0, 1.88, .064].
+const boardWorld = (cx, cy, z = -2.3 + .064) => [.15 + (cx / BW - .5) * 2.76, 1.88 - (cy / BH - .5) * 2.76 * BH / BW, z];
+const CELL18 = (() => { const i = 19; return [110 + (i % 7) * 200 + 93, 215 + Math.floor(i / 7) * 132 + 59]; })();
+const bellRing = (t) => { // radians of side-to-side swing
+  const [a, b] = B3.ring;
+  if (t < a) return 0;
+  const u = t - a;
+  if (t < b) { const k = (t - a) / (b - a); return Math.sin(u * Math.PI * 2 * 3.2) * .42 * (1 - .55 * k); }
+  const v = t - b; return Math.sin(v * Math.PI * 2 * 2.2) * .12 * Math.exp(-v * 2.2);
+};
+function AlarmBell() {
+  // 04 k3: chunky matte-clay alarm bell on the upper-right corner of the enlarged 「18 / 製造公司」 tile; swings side to side, flat front-facing ring arcs pulse beside it.
+  const clock = useClock();
+  const { camera } = useThree();
+  const root = useRef(), swing = useRef(), arcs = useRef();
+  const arcTex = useMemo(() => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.strokeStyle = '#f2a08c'; g.lineCap = 'round';
+    [[52, 13], [84, 11], [114, 9]].forEach(([r, lw]) => { g.lineWidth = lw; g.beginPath(); g.arc(8, 128, r, -Math.PI * .32, Math.PI * .32); g.stroke(); });
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+  }, []);
+  const pivot = boardWorld(CELL18[0] + 165 + 62, CELL18[1] - 145 - 92, -2.3 + .2);
+  useFrame(() => {
+    const on = clock.scenario === 3;
+    const t = clock.t;
+    const k = on ? pop(t, B3.bell, .5) : 0;
+    root.current.visible = on && t > B3.bell && k > .01;
+    root.current.scale.setScalar(Math.max(.001, k));
+    swing.current.rotation.z = clock.reduced ? 0 : bellRing(t);
+    arcs.current.quaternion.copy(camera.quaternion);
+    const ringing = on && !clock.reduced && t > B3.ring[0] - .05;
+    const pulse = ringing ? .55 + .45 * Math.abs(Math.sin((t - B3.ring[0]) * Math.PI * 3.2)) : (on ? .8 : 0);
+    const fade = on ? win(t, B3.bell + .1, B3.bell + .35) : 0;
+    arcs.current.children.forEach((m, i) => {
+      m.material.opacity = fade * (clock.reduced ? .85 : pulse);
+      const sc = clock.reduced ? 1 : .9 + .12 * pulse;
+      m.scale.set(i === 0 ? -sc : sc, sc, 1);
+    });
+  });
+  return <group ref={root} position={pivot}>
+    <group ref={swing} position={[0, .2, 0]}>
+      <group position={[0, -.2, 0]}>
+        <mesh position={[0, .215, -.05]} castShadow><sphereGeometry args={[.035, 20, 14]} /><meshStandardMaterial color={C.leg} roughness={.55} /></mesh>
+        <mesh position={[0, .185, 0]} castShadow><torusGeometry args={[.032, .012, 10, 24]} /><meshStandardMaterial color={C.amber} roughness={.6} /></mesh>
+        {/* dome + flared skirt (sphere/cylinder primitives: reliable chunky bell silhouette) */}
+        <mesh position={[0, .03, 0]} scale={[1, .92, 1]} castShadow><sphereGeometry args={[.17, 36, 24]} /><meshStandardMaterial color={CORAL} roughness={.62} /></mesh>
+        <mesh position={[0, -.06, 0]} castShadow><cylinderGeometry args={[.168, .215, .17, 40]} /><meshStandardMaterial color={CORAL} roughness={.62} /></mesh>
+        <mesh position={[0, .168, 0]} castShadow><sphereGeometry args={[.04, 18, 12]} /><meshStandardMaterial color={C.amber} roughness={.6} /></mesh>
+        <mesh position={[0, -.14, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow><torusGeometry args={[.228, .022, 12, 40]} /><meshStandardMaterial color={C.amber} roughness={.6} /></mesh>
+        <mesh position={[0, -.19, 0]} castShadow><sphereGeometry args={[.042, 18, 12]} /><meshStandardMaterial color="#c9822f" roughness={.6} /></mesh>
+      </group>
+    </group>
+    <group ref={arcs} position={[0, 0, .06]}>
+      {[0, 1].map((i) => <mesh key={i} position={[i === 0 ? -.27 : .27, -.02, 0]} renderOrder={6}>
+        <planeGeometry args={[.3, .3]} />
+        <meshBasicMaterial map={arcTex} transparent depthWrite={false} depthTest={false} toneMapped={false} />
+      </mesh>)}
+    </group>
+  </group>;
+}
+
 function Board({ L }) {
   const clock = useClock();
   const { ctx, texture } = useCanvas(BW, BH);
@@ -238,14 +677,16 @@ function Board({ L }) {
 }
 
 // ---------- in-room cards (rounded white texture planes) ----------
-function useCard(w, h, draw, deps) {
+function useCard(w, h, draw, deps, { plate = true } = {}) {
   const made = useCanvas(w, h);
   useEffect(() => {
     const { ctx, texture } = made;
     const paint = () => {
       ctx.clearRect(0, 0, w, h);
-      ctx.save(); ctx.shadowColor = 'rgba(48,57,69,.18)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 6;
-      rr(ctx, 16, 12, w - 32, h - 36, Math.min(40, (h - 36) / 2)); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+      if (plate) { // tags/pills on the board pass plate:false — no white backing plate behind them
+        ctx.save(); ctx.shadowColor = 'rgba(48,57,69,.18)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 6;
+        rr(ctx, 16, 12, w - 32, h - 36, Math.min(40, (h - 36) / 2)); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+      }
       draw(ctx, w, h); texture.needsUpdate = true;
     };
     paint(); document.fonts?.ready.then(paint);
@@ -269,6 +710,7 @@ function Card({ at, size, texture, show }) {
     <meshBasicMaterial ref={mat} map={texture} transparent depthWrite={false} depthTest={false} toneMapped={false} />
   </mesh>;
 }
+const press05 = (t, c) => (t >= c && t < c + .3 ? 1 : 0); // 05: button press-down window
 const only = (n, fn) => (t, s) => (s === n ? fn(t) : [0, 1]);
 const fadeWindow = (a, b, d = .35) => (t) => { const o = win(t, a, a + d) * (1 - win(t, b - d, b)); return [o, mix(.9, 1, win(t, a, a + d))]; };
 const popIn = (a) => (t) => [win(t, a, a + .25), pop(t, a)];
@@ -325,9 +767,20 @@ function Plant() {
   const leaves = [[0, .2, 0], [.9, .25, .2], [1.8, .22, -.15], [2.7, .3, .1], [3.6, .2, .25], [4.5, .26, -.1], [5.4, .23, .05]];
   return <group position={[-2.55, 0, 1.75]}>
     <mesh position={[0, .2, 0]} castShadow><cylinderGeometry args={[.2, .16, .4, 32]} /><meshStandardMaterial color="#f6f7f8" roughness={.6} /></mesh>
-    <mesh position={[0, .39, 0]}><cylinderGeometry args={[.18, .18, .02, 32]} /><meshStandardMaterial color="#9a8a79" roughness={1} /></mesh>
+    <mesh position={[0, .37, 0]}><cylinderGeometry args={[.18, .18, .02, 32]} /><meshStandardMaterial color="#9a8a79" roughness={1} /></mesh>
     {leaves.map(([a, tilt, dz], i) => <group key={i} position={[0, .42, 0]} rotation={[0, a, 0]}>
       <mesh position={[0, .3 + dz * .3, .16]} rotation={[tilt + .25, 0, 0]} scale={[.075, .3, .03]} castShadow><sphereGeometry args={[1, 16, 12]} /><meshStandardMaterial color={i % 2 ? '#86ad92' : '#9cbf9f'} roughness={.8} /></mesh>
+    </group>)}
+  </group>;
+}
+
+// HR Pack floor plant (HR scene "pe", big instance at [2.2, 0, 1.6] scale 1.2), moved into the Sales room front-right. Static prop.
+function HrFloorPlant({ at = [2.55, .002, .75], scale = 1.0 }) {
+  return <group position={at} scale={scale}>
+    <mesh position={[0, .22, 0]} castShadow><cylinderGeometry args={[.25, .19, .44, 24]} /><meshStandardMaterial color="#d4c6b5" roughness={.8} /></mesh>
+    {[0, 1, 2, 3, 4].map((r) => <group key={r} rotation={[0, r * 1.25, 0]}>
+      <mesh position={[0, .65, 0]}><boxGeometry args={[.025, .85, .025]} /><meshStandardMaterial color="#869283" roughness={.8} /></mesh>
+      <mesh position={[.15, .65 + r * .09, 0]} rotation={[0, 0, -.65]} scale={[.14, .33, .06]} castShadow><sphereGeometry args={[1, 16, 12]} /><meshStandardMaterial color={r % 2 ? '#99aa95' : '#7f947d'} roughness={.8} /></mesh>
     </group>)}
   </group>;
 }
@@ -357,6 +810,56 @@ function Robot() {
       const w = Math.max(raise(B0.pointBoard), raise(B0.pointPie));
       arm.current.rotation.z = mix(.18, 2.2 + Math.sin(g * 9) * .2, w);
       arm.current.rotation.x = mix(-.5, 0, w);
+    } else if (s === 2 && !clock.reduced) {
+      // 03: look at the envelopes as they fly in, nod when three light up, point at the dialog while the cursor clicks, nod on completion, small hop.
+      const look = swin(t, B2.look), back = swin(t, B2.toEnd);
+      const aim = 1 - back;
+      const toDialog = swin(t, B2.toDialog);
+      body.current.rotation.y = mix(.5, mix(.95, .8, toDialog), look * aim);
+      head.current.rotation.y = mix(.45, .3, toDialog) * look * aim;
+      const dip = (r) => { const k = Math.min(1, Math.max(0, (t - r[0]) / (r[1] - r[0]))); return Math.sin(k * Math.PI * 2) ** 2 * .16; };
+      head.current.rotation.x = -.1 * look * aim * (1 - toDialog) + dip(B2.nod1) + dip(B2.nod2);
+      const w = win(t, B2.point[0], B2.point[0] + .35) * (1 - win(t, B2.point[1] - .45, B2.point[1]));
+      arm.current.rotation.z = mix(.18, 2.2, w);
+      arm.current.rotation.x = mix(-.5, 0, w);
+      body.current.position.y += Math.sin(Math.min(1, Math.max(0, (t - B2.hop) / .5)) * Math.PI) * .045;
+    } else if (s === 3 && !clock.reduced) {
+      // 04: look at the calendar, nod as the instalment cards appear, point at cell 18 when its tile appears, nod, turn back to the viewer, small hop.
+      const look = swin(t, B3.look), back = swin(t, B3.back);
+      const aim = 1 - back;
+      body.current.rotation.y = mix(.5, 1.0, look * aim);
+      head.current.rotation.y = .45 * look * aim;
+      const dip = (r) => { const k = Math.min(1, Math.max(0, (t - r[0]) / (r[1] - r[0]))); return Math.sin(k * Math.PI * 2) ** 2 * .16; };
+      head.current.rotation.x = -.06 * look * aim + dip(B3.nod1) + dip(B3.nod2);
+      const w = win(t, B3.point[0], B3.point[0] + .35) * (1 - win(t, B3.point[1] - .45, B3.point[1]));
+      arm.current.rotation.z = mix(.18, 2.2, w);
+      arm.current.rotation.x = mix(-.5, 0, w);
+      body.current.position.y += Math.sin(Math.min(1, Math.max(0, (t - B3.hop) / .5)) * Math.PI) * .045;
+      body.current.position.y += Math.sin(Math.min(1, Math.max(0, (t - B3.startle[0]) / (B3.startle[1] - B3.startle[0]))) * Math.PI) * .06; // startled hop as the bell rings
+    } else if (s === 4 && !clock.reduced) {
+      // 05: watch the progress bar, nod when the report appears, point at the checklist while it ticks, glance at the magnifier, nod, turn back, small hop.
+      const look = swin(t, B4.look), back = swin(t, B4.back);
+      const aim = 1 - back;
+      body.current.rotation.y = mix(.5, 1.0, look * aim);
+      head.current.rotation.y = .45 * look * aim;
+      const dip = (r) => { const k = Math.min(1, Math.max(0, (t - r[0]) / (r[1] - r[0]))); return Math.sin(k * Math.PI * 2) ** 2 * .16; };
+      head.current.rotation.x = -.04 * look * aim + dip(B4.nod1) + dip(B4.nod2);
+      const w = win(t, B4.point[0], B4.point[0] + .35) * (1 - win(t, B4.point[1] - .45, B4.point[1]));
+      arm.current.rotation.z = mix(.18, 2.2, w);
+      arm.current.rotation.x = mix(-.5, 0, w);
+      body.current.position.y += Math.sin(Math.min(1, Math.max(0, (t - B4.hop) / .5)) * Math.PI) * .045;
+    } else if (s === 1 && !clock.reduced) {
+      // 02: look at the bars while they grow, nod when they settle, point at the 90% bar when the flag lands, nod, small hop.
+      const look = swin(t, B1.toLow), back = swin(t, B1.toEnd);
+      const aim = 1 - back;
+      body.current.rotation.y = mix(.5, 1.0, look * aim);
+      head.current.rotation.y = .45 * look * aim;
+      const dip = (r) => { const k = Math.min(1, Math.max(0, (t - r[0]) / (r[1] - r[0]))); return Math.sin(k * Math.PI * 2) ** 2 * .16; };
+      head.current.rotation.x = -.06 * look * aim + dip(B1.nod1) + dip(B1.nod2);
+      const w = win(t, B1.point[0], B1.point[0] + .35) * (1 - win(t, B1.point[1] - .45, B1.point[1]));
+      arm.current.rotation.z = mix(.18, 2.2, w);
+      arm.current.rotation.x = mix(-.5, 0, w);
+      body.current.position.y += Math.sin(Math.min(1, Math.max(0, (t - B1.hop) / .5)) * Math.PI) * .045;
     } else {
       // A small wave toward the board when each scenario's result lands.
       const cue = [2.0, 2.6, 2.2, 2.4, 2.9][s];
@@ -410,7 +913,7 @@ function Room() {
     {[[-.6, .35], [1.4, .35], [-.6, 1.15], [1.4, 1.15]].map(([x, z]) => <mesh key={`${x}${z}`} position={[x, .38, z]} castShadow><cylinderGeometry args={[.04, .04, .76, 14]} /><meshStandardMaterial color={C.leg} roughness={.5} /></mesh>)}
     <Chair at={[-.15, 0, -.05]} facing={0} /><Chair at={[.95, 0, -.05]} facing={0} />
     <Chair at={[-.15, 0, 1.6]} facing={Math.PI} /><Chair at={[.95, 0, 1.6]} facing={Math.PI} />
-    <WallClock /><Window /><Plant /><Robot />
+    <WallClock /><Window /><Plant /><HrFloorPlant /><Robot />
   </group>;
 }
 
@@ -463,7 +966,7 @@ function FlyingEnvelope() {
   useEffect(() => () => tube.dispose(), [tube]);
   useFrame(() => {
     const { t, scenario } = clock;
-    const on = scenario === 2 && t >= 2.5;
+    const on = false; // old 03 flying envelope, replaced by the final 03 storyboard
     ref.current.visible = on; trail.current.visible = on && t < 6.2;
     if (!on) return;
     const k = win(t, 2.6, 4.9);
@@ -484,27 +987,37 @@ function FlyingEnvelope() {
   </>;
 }
 
+// 03 dialog geometry: card size and the 「全部套用」 button centre, in card-local units.
+const DLG = { w: 1.62, h: 1.62 * 560 / 900, at: [RIGHT[0] + .02, RIGHT[1] - .02, RIGHT[2] + .26] };
+const APPLY_BTN = [(450 / 900 - .5) * DLG.w, (.5 - 355 / 560) * DLG.h];
 function Cursor() {
+  // Billboarded exactly like the dialog card (same camera quaternion), and placed at a card-local offset,
+  // so the tip lands on the 「全部套用」 button from every camera angle (fixes the old cursor offset).
   const clock = useClock();
+  const { camera } = useThree();
   const ref = useRef(), ripple = useRef();
+  const off = useMemo(() => new THREE.Vector3(), []);
   const shape = useMemo(() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(0, -.2); s.lineTo(.05, -.15); s.lineTo(.09, -.24); s.lineTo(.12, -.225); s.lineTo(.08, -.14); s.lineTo(.145, -.14); s.closePath(); return s; }, []);
   useFrame(() => {
     const { t, scenario } = clock;
-    const on = scenario === 2 && t > .4 && t < 2.7;
+    const on = scenario === 2 && t > B2.cursor[0] && t < B2.dialogOut[1];
     ref.current.visible = on; if (!on) return;
-    const k = win(t, .5, 1.7);
-    const lx = mix(.8, .29, k), ly = mix(-.8, -.3, k); // dialog-local offset
-    const p = [RIGHT[0] + lx * Math.cos(.24), RIGHT[1] + ly, RIGHT[2] + .24 + lx * Math.sin(.24) + .03];
-    ref.current.position.set(...p); ref.current.rotation.y = -.24;
-    const click = t > 1.85 && t < 2.1 ? .82 : 1;
-    ref.current.scale.setScalar(click);
-    const r = win(t, 1.85, 2.4); ripple.current.visible = t > 1.85 && t < 2.45;
+    const k = win(t, B2.cursor[1], B2.cursor[2]);
+    const lx = mix(APPLY_BTN[0] + .34, APPLY_BTN[0] + .035, k), ly = mix(APPLY_BTN[1] - .42, APPLY_BTN[1] - .03, k);
+    off.set(lx, ly, .05).applyQuaternion(camera.quaternion);
+    ref.current.position.set(DLG.at[0] + off.x, DLG.at[1] + off.y, DLG.at[2] + off.z);
+    ref.current.quaternion.copy(camera.quaternion);
+    const fade = 1 - win(t, B2.dialogOut[0], B2.dialogOut[1]);
+    const click = t > B2.click && t < B2.click + .25 ? .82 : 1;
+    ref.current.scale.setScalar(click * Math.max(.001, Math.min(1, win(t, B2.cursor[0], B2.cursor[0] + .3))) * (fade > .5 ? 1 : Math.max(.001, fade * 2)));
+    ref.current.children.forEach((m) => { if (m.material && m !== ripple.current) { m.material.transparent = true; m.material.opacity = fade; } });
+    const r = win(t, B2.click, B2.click + .55); ripple.current.visible = t > B2.click && t < B2.click + .6;
     ripple.current.scale.setScalar(.4 + r * 1.4); ripple.current.material.opacity = .8 * (1 - r);
   });
-  return <group ref={ref}>
-    <mesh><extrudeGeometry args={[shape, { depth: .015, bevelEnabled: false }]} /><meshBasicMaterial color={C.ink} /></mesh>
-    <mesh position={[0, 0, -.004]} scale={1.18}><shapeGeometry args={[shape]} /><meshBasicMaterial color="#ffffff" /></mesh>
-    <mesh ref={ripple} position={[0, 0, -.01]}><ringGeometry args={[.06, .085, 40]} /><meshBasicMaterial color={C.mint} transparent toneMapped={false} /></mesh>
+  return <group ref={ref} renderOrder={20}>
+    <mesh renderOrder={21}><extrudeGeometry args={[shape, { depth: .015, bevelEnabled: false }]} /><meshBasicMaterial color={C.ink} depthTest={false} /></mesh>
+    <mesh renderOrder={20} position={[0, 0, -.004]} scale={1.18}><shapeGeometry args={[shape]} /><meshBasicMaterial color="#ffffff" depthTest={false} /></mesh>
+    <mesh ref={ripple} renderOrder={20} position={[0, 0, -.01]}><ringGeometry args={[.06, .085, 40]} /><meshBasicMaterial color={C.mint} transparent depthTest={false} toneMapped={false} /></mesh>
   </group>;
 }
 
@@ -546,23 +1059,69 @@ function Doc({ at, kind, scenario, appear, lightUp }) {
 }
 
 function Magnifier() {
+  // 05 k3: clay magnifier slides in from the lower right and stops over the board's lower-right corner, in front of the pie chart.
   const clock = useClock();
+  const { camera } = useThree();
   const ref = useRef();
+  const end = boardWorld(1300, 610, -2.3 + .42);
   useFrame(() => {
-    const { t, scenario } = clock; const on = scenario === 4 && t > 5.4; ref.current.visible = on; if (!on) return;
-    const k = win(t, 5.5, 6.6);
-    ref.current.position.set(mix(RIGHT[0] + .9, RIGHT[0] - .08, k), mix(RIGHT[1] - .9, RIGHT[1] + .12, k) + (t > 6.6 ? Math.sin((t - 6.6) * 3) * .015 : 0), RIGHT[2] + .32);
-    ref.current.rotation.z = mix(-.9, -.55, k);
-    ref.current.scale.setScalar(mix(.6, 1, k));
+    const { t, scenario } = clock; const on = scenario === 4 && t > B4.lens[0] - .05; ref.current.visible = on; if (!on) return;
+    const k = win(t, B4.lens[0], B4.lens[1]);
+    ref.current.position.set(mix(end[0] + 1.1, end[0], k), mix(end[1] - .9, end[1], k), end[2]);
+    ref.current.quaternion.copy(camera.quaternion);
+    ref.current.rotateZ(-.7);
+    ref.current.scale.setScalar(mix(.7, 1, pop(t, B4.lens[0], .6)));
   });
   return <group ref={ref}>
-    <mesh castShadow><torusGeometry args={[.2, .035, 16, 48]} /><meshStandardMaterial color="#5c6878" roughness={.35} metalness={.4} /></mesh>
-    <mesh><circleGeometry args={[.19, 40]} /><meshPhysicalMaterial color="#dcebfa" transparent opacity={.35} roughness={.05} /></mesh>
-    <mesh position={[0, -.36, 0]} castShadow><cylinderGeometry args={[.035, .04, .32, 16]} /><meshStandardMaterial color="#5c6878" roughness={.4} metalness={.3} /></mesh>
+    <mesh castShadow><torusGeometry args={[.24, .05, 16, 48]} /><meshStandardMaterial color="#f1f2f4" roughness={.6} /></mesh>
+    <mesh><circleGeometry args={[.21, 40]} /><meshPhysicalMaterial color="#c9d8ea" transparent opacity={.38} roughness={.08} /></mesh>
+    <mesh position={[0, -.42, 0]} castShadow><cylinderGeometry args={[.045, .055, .36, 18]} /><meshStandardMaterial color={C.lavender} roughness={.7} /></mesh>
+  </group>;
+}
+
+const ACT = { at: [RIGHT[0] + .06, RIGHT[1] - .02, RIGHT[2] + .26] }; // 05 download card centre; P = 630 canvas px per world unit
+const TIP1 = boardWorld(1124, 884, -2.3 + .2); // board-space tip target on 「產生月報」 (button centre ≈ 1034, 830)
+const TIP2 = boardWorld(880, 830, -2.3 + .2); // board-space tip target on 「下載簡報」 (button centre 800, 802)
+function ReportCursor() {
+  // 05: billboarded like the cards; rendered above them (renderOrder higher, depthTest off) so the tip is never covered.
+  const clock = useClock();
+  const { camera } = useThree();
+  const ref = useRef(), ripple = useRef();
+  const off = useMemo(() => new THREE.Vector3(), []);
+  const shape = useMemo(() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(0, -.2); s.lineTo(.05, -.15); s.lineTo(.09, -.24); s.lineTo(.12, -.225); s.lineTo(.08, -.14); s.lineTo(.145, -.14); s.closePath(); return s; }, []);
+  useFrame(() => {
+    const { t, scenario } = clock;
+    const second = t >= B4.scroll[0];
+    const on = scenario === 4 && (second ? t > B4.cur2[0] : t > B4.cur1[0] && t < B4.cur1[4]);
+    ref.current.visible = on; if (!on) return;
+    const c = second ? B4.cur2 : B4.cur1, click = second ? B4.click2 : B4.click1;
+    const k = win(t, c[1], c[2]);
+    if (second) {
+      ref.current.position.set(mix(TIP2[0] + .55, TIP2[0], k), mix(TIP2[1] - .5, TIP2[1], k), TIP2[2]);
+    } else {
+      ref.current.position.set(mix(TIP1[0] + .55, TIP1[0], k), mix(TIP1[1] - .5, TIP1[1], k), TIP1[2]);
+    }
+    ref.current.quaternion.copy(camera.quaternion);
+    const press = t > click && t < click + .3 ? .8 : 1;
+    const vis = win(t, c[0], c[0] + .3) * (second ? 1 : 1 - win(t, B4.cur1[3], B4.cur1[4]));
+    ref.current.scale.setScalar(press * Math.max(.001, vis));
+    const r = win(t, click, click + .55); ripple.current.visible = t > click && t < click + .6;
+    ripple.current.scale.setScalar(.4 + r * 1.4); ripple.current.material.opacity = .8 * (1 - r);
+  });
+  return <group ref={ref} renderOrder={20}>
+    <mesh renderOrder={21}><extrudeGeometry args={[shape, { depth: .015, bevelEnabled: false }]} /><meshBasicMaterial color={C.ink} transparent depthTest={false} /></mesh>
+    <mesh renderOrder={20} position={[0, 0, -.004]} scale={1.18}><shapeGeometry args={[shape]} /><meshBasicMaterial color="#ffffff" transparent depthTest={false} /></mesh>
+    <mesh ref={ripple} renderOrder={20} position={[0, 0, -.01]}><ringGeometry args={[.06, .085, 40]} /><meshBasicMaterial color={C.mint} transparent depthTest={false} toneMapped={false} /></mesh>
   </group>;
 }
 
 function ScenarioProps({ L }) {
+  const KT = { blue: C.blue, amber: C.amber, lavender: C.lavender, mint: C.mint };
+  const kpiCards = L.kpiCards.map(([label, value, tone]) => useCard(900, 300, (g, w) => {
+    g.fillStyle = KT[tone]; rr(g, 64, 96, 92, 92, 22); g.fill();
+    text(g, label, 196, 172, 78, C.ink, { weight: 500 });
+    text(g, String(value), w - 70, 184, 120, C.ink, { weight: 700, align: 'right' });
+  }, [L]));
   const legend = useCard(640, 440, (g, w) => {
     const sw = [C.blue, C.amber, C.lavender, C.mint];
     const size = L === TEXT.en ? 42 : 52;
@@ -573,38 +1132,95 @@ function ScenarioProps({ L }) {
       text(g, String(value), w - 62, y, 56, C.ink, { weight: 700, align: 'right' });
     });
   }, [L]);
-  const best = useCard(700, 760, (g, w) => {
-    text(g, L.best, w / 2, 170, 54, C.muted, { align: 'center' });
-    fit(g, L.deals[0], w, 622, 84, C.ink, 700);
-    text(g, '90%', w / 2, 600, 210, C.amber, { weight: 800, align: 'center' });
+  // 02 right card: amber pill 「需要跟進」 (dark text, card's own white plate only), company, 90%, and 「待用印・成交機率」.
+  const best = useCard(700, 840, (g, w) => {
+    g.font = `700 70px ${FONT}`; const pw = Math.max(340, g.measureText(L.followUp).width + 100);
+    g.fillStyle = C.amber; rr(g, w / 2 - pw / 2, 80, pw, 116, 58); g.fill();
+    text(g, L.followUp, w / 2, 162, 70, C.ink, { weight: 700, align: 'center' });
+    fit(g, L.deals[0], w, 600, 80, C.ink, 700);
+    text(g, '90%', w / 2, 590, 210, C.amber, { weight: 700, align: 'center' });
+    g.font = `500 72px ${FONT}`;
+    if (g.measureText(L.cardStage).width <= w - 60) text(g, L.cardStage, w / 2, 740, 72, '#56657a', { weight: 500, align: 'center' });
+    else { // English is too long for one line: stage / win probability on two lines
+      const [a1, a2] = L.cardStage.split(' · ');
+      text(g, a1, w / 2, 712, 72, '#56657a', { weight: 500, align: 'center' });
+      text(g, a2, w / 2, 786, 72, '#56657a', { weight: 500, align: 'center' });
+    }
   }, [L]);
-  const dialog = useCard(900, 640, (g, w) => {
-    text(g, L.dialogTitle, 70, 140, 56, C.ink, { weight: 700 });
-    text(g, L.dialogBody, 70, 260, L === TEXT.en ? 36 : 44, C.muted);
-    g.fillStyle = '#eef1f5'; rr(g, 70, 400, 330, 120, 30); g.fill();
-    text(g, L.skip, 235, 478, 44, C.muted, { align: 'center' });
-    g.fillStyle = C.mint; rr(g, 460, 400, 370, 120, 30); g.fill();
-    text(g, L.confirm, 645, 478, 46, '#ffffff', { weight: 700, align: 'center' });
+  // 03 k2 dialog: only the essential summary 「可更新 3 筆」 + a single 「全部套用」 button.
+  const dialog = useCard(900, 560, (g, w) => {
+    g.font = '700 84px ' + FONT;
+    const t1 = L.updTitle, t2 = L.updCount, gap = 28;
+    const w1 = g.measureText(t1).width, w2 = g.measureText(t2).width;
+    const x0 = (w - (w1 + gap + w2)) / 2;
+    text(g, t1, x0, 170, 84, C.ink, { weight: 700 });
+    text(g, t2, x0 + w1 + gap, 170, 84, '#8a5a1c', { weight: 700 });
+    g.fillStyle = C.mint; rr(g, 200, 280, 500, 150, 36); g.fill();
+    text(g, L.applyAll, w / 2, 378, 70, C.ink, { weight: 700, align: 'center' });
   }, [L]);
-  const applied = useCard(900, 220, (g, w, h) => fit(g, L.applied, w, h, 70, C.ink, 700), [L]);
+  // 03 k3 card: mint check, 更新套用完成, 3 筆商機已更新.
+  const applied = useCard(900, 560, (g, w) => {
+    g.fillStyle = C.mint; g.beginPath(); g.arc(w / 2, 170, 92, 0, Math.PI * 2); g.fill();
+    check(g, w / 2, 172, 92, '#ffffff', 18);
+    text(g, L.applied, w / 2, 380, 84, C.ink, { weight: 700, align: 'center' });
+    text(g, L.appliedSub, w / 2, 478, 78, '#56657a', { align: 'center' });
+  }, [L]);
+  // 04 k2: three flat instalment cards — coloured pill + date, company + instalment. No connector lines, no colour bar.
+  const TONE = { mint: ['#dff1e7', '#2f6b4f'], blue: ['#e1e9f4', '#3d5a80'], amber: ['#fbeeda', '#8a5a1c'] };
+  const instCards = L.inst.map((c) => useCard(900, 400, (g, w) => {
+    const [bg, fg] = TONE[c.tone];
+    g.font = '700 58px ' + FONT; const pw = g.measureText(c.pill).width + 80;
+    g.fillStyle = bg; rr(g, 64, 58, pw, 96, 48); g.fill();
+    text(g, c.pill, 64 + pw / 2, 124, 62, fg, { weight: 700, align: 'center' });
+    text(g, c.date, 64 + pw + 40, 126, 66, '#56657a', { weight: 500 });
+    text(g, c.line, 64, 300, 80, C.ink, { weight: 700 });
+  }, [L]));
+  // 04 k3: warning card — coral pill with a warning icon, company, date line. No button.
+  const warnCard = useCard(900, 520, (g, w) => {
+    g.font = '700 54px ' + FONT; const pw = g.measureText(L.warnPill).width + 80 + 64;
+    g.fillStyle = CORAL_BG; rr(g, 64, 56, pw, 92, 46); g.fill();
+    const ix = 64 + 50, iy = 102;
+    // small bell icon merged into the pill, before the text
+    g.fillStyle = CORAL_INK;
+    g.beginPath(); g.moveTo(ix - 20, iy + 8); g.bezierCurveTo(ix - 20, iy - 22, ix - 12, iy - 28, ix, iy - 28); g.bezierCurveTo(ix + 12, iy - 28, ix + 20, iy - 22, ix + 20, iy + 8);
+    g.lineTo(ix + 28, iy + 15); g.lineTo(ix - 28, iy + 15); g.closePath(); g.fill();
+    g.beginPath(); g.arc(ix, iy - 28, 6, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(ix, iy + 24, 8, 0, Math.PI); g.fill();
+    text(g, L.warnPill, 64 + 92, 120, 54, CORAL_INK, { weight: 700 });
+    text(g, L.warnCo, 64, 310, 86, C.ink, { weight: 700 });
+    text(g, L.warnLine, 64, 420, 60, '#56657a', { weight: 500 });
+  }, [L]);
   const paid = useCard(1000, 180, (g, w, h) => fit(g, L.paid, w, h, 60, C.ink), [L]);
   const issued = useCard(1000, 180, (g, w, h) => fit(g, L.issued, w, h, 60, C.ink), [L]);
+  // 05: the right wall stays empty until the 「下載簡報」 click; then a white card shows the presentation icon, a drawn check and 「下載完成」.
+  const doneCard = useCard(900, 520, (g, w) => {
+    // presentation file icon: slide with mini bars, on a small stand line
+    const sx = 250, sy = 120;
+    g.fillStyle = '#e1e9f4'; rr(g, sx, sy, 300, 190, 18); g.fill();
+    g.strokeStyle = C.blue; g.lineWidth = 10; rr(g, sx, sy, 300, 190, 18); g.stroke();
+    g.fillStyle = C.blue; rr(g, sx + 50, sy + 110, 44, 54, 8); g.fill();
+    g.fillStyle = C.amber; rr(g, sx + 128, sy + 70, 44, 94, 8); g.fill();
+    g.fillStyle = C.lavender; rr(g, sx + 206, sy + 36, 44, 128, 8); g.fill();
+    g.strokeStyle = '#8d9bb0'; g.lineWidth = 10; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(sx + 110, sy + 222); g.lineTo(sx + 190, sy + 222); g.stroke();
+    // mint check badge overlapping the slide corner
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(sx + 300, sy + 180, 66, 0, Math.PI * 2); g.fill();
+    g.fillStyle = C.mint; g.beginPath(); g.arc(sx + 300, sy + 180, 54, 0, Math.PI * 2); g.fill();
+    check(g, sx + 300, sy + 182, 64, '#ffffff', 13);
+    text(g, L.dlDone, w / 2, 440, 80, C.ink, { weight: 700, align: 'center' });
+  }, [L]);
   const z = RIGHT[2] + .24, face = [0, -.24, 0];
   return <>
-    <Pie />
-    <Card texture={legend} at={[RIGHT[0] + .05, .66, RIGHT[2] + .35]} size={[1.7, 1.7 * 440 / 640]} show={only(0, popIn(B0.legend))} />
-    <Card texture={best} at={[RIGHT[0], RIGHT[1], z]} size={[1.15, 1.15 * 760 / 700]} show={only(1, (t) => { const [o, s] = popIn(3.3)(t); return [o, s * (1 + (t > 5 ? Math.sin((t - 5) * 4) * .025 : 0))]; })} />
-    <Card texture={dialog} at={[RIGHT[0], RIGHT[1] - .1, z]} size={[1.32, 1.32 * 640 / 900]} show={only(2, (t) => [win(t, 0, .3) * (1 - win(t, 2.4, 2.8)), mix(.9, 1, win(t, 0, .35)) * (t > 1.85 && t < 2.1 ? .985 : 1)])} />
-    <Card texture={applied} at={[RIGHT[0] - .02, RIGHT[1] - .1, z]} size={[1.32, 1.32 * 220 / 900]} show={only(2, popIn(5.6))} />
+    {kpiCards.map((tex, i) => <Card key={'kpi' + i} texture={tex} at={[RIGHT[0] + .08, 2.42 - i * .6, z]} size={[1.5, 1.5 * 300 / 900]} show={only(0, popIn(B0.cards[i]))} />)}
+    <Card texture={best} at={[RIGHT[0], RIGHT[1], z]} size={[1.15, 1.15 * 840 / 700]} show={only(1, popIn(B1.card))} />
+    <Card texture={dialog} at={DLG.at} size={[DLG.w, DLG.h]} show={only(2, (t) => [win(t, B2.dialog, B2.dialog + .25) * (1 - win(t, B2.dialogOut[0], B2.dialogOut[1])), pop(t, B2.dialog) * (t > B2.click && t < B2.click + .25 ? .985 : 1)])} />
+    <Card texture={applied} at={[RIGHT[0], RIGHT[1] - .02, z]} size={[1.7, 1.7 * 560 / 900]} show={only(2, popIn(B2.applied))} />
     <Cursor />
     <FlyingEnvelope />
-    <Doc at={[RIGHT[0], RIGHT[1] - .02, RIGHT[2] + .1]} kind="invoice" scenario={3} appear={(t) => mix(.8, 1, win(t, 0, .4)) * (1 + win(t, 2.0, 2.4) * (1 - win(t, 2.6, 3.2)) * .06)} lightUp={(t) => win(t, 2.0, 2.6)} />
-    <Badge at={[RIGHT[0] + .33, RIGHT[1] + .43, RIGHT[2] + .2]} color={C.amber} start={(c) => (c.scenario === 3 ? pop(c.t, 5.4) : 0)} />
-    <Card texture={paid} at={[-.62, .96, -1.85]} size={[1.48, 1.48 * 180 / 1000]} show={only(3, popIn(3.0))} />
-    <Card texture={issued} at={[.98, .96, -1.85]} size={[1.48, 1.48 * 180 / 1000]} show={only(3, popIn(5.0))} />
-    <Doc at={[RIGHT[0], RIGHT[1] - .02, RIGHT[2] + .1]} kind="report" scenario={4} appear={(t) => pop(t, 2.5)} />
-    <Badge at={[RIGHT[0] + .33, RIGHT[1] + .43, RIGHT[2] + .2]} color={C.mint} start={(c) => (c.scenario === 4 ? pop(c.t, 6.6) : 0)} />
-    <Magnifier />
+    {instCards.map((tex, i) => <Card key={i} texture={tex} at={[RIGHT[0] + .08, 2.3 - i * .76, z]} size={[1.6, 1.6 * 400 / 900]} show={only(3, (t) => { const [o, sc] = popIn(B3.cards[i])(t); return [o * (1 - win(t, B3.cardsOut[0], B3.cardsOut[1])), sc]; })} />)}
+    <Card texture={warnCard} at={[RIGHT[0] + .08, RIGHT[1] - .02, z]} size={[1.62, 1.62 * 520 / 900]} show={only(3, popIn(B3.warn))} />
+    <Card texture={doneCard} at={[RIGHT[0] + .06, RIGHT[1] - .02, RIGHT[2] + .26]} size={[1.5, 1.5 * 520 / 900]} show={only(4, popIn(B4.done))} />
+    <ReportCursor />
   </>;
 }
 
@@ -636,22 +1252,22 @@ function Rig({ kind, reduced, onReadyChange }) {
       t = sync.current.base + Math.min(.15, now - sync.current.at);
     }
     clock.t = Math.min(duration, t);
-    let shot = SHOTS[scenario], p;
-    if (scenario === 0) {
-      // 01: wide, ease in on the board while the number lands, ease back out for the legend.
-      const s1 = reduced ? 0 : swin(clock.t, B0.toBoard), s2 = reduced ? 0 : swin(clock.t, B0.toPie), s3 = reduced ? 0 : swin(clock.t, B0.toWide);
-      const path = (W, B, Pz) => W.map((v, i) => mix(mix(mix(v, B[i], s1), Pz[i], s2), v, s3));
-      shot = { p: path(SHOTS[0].p, ZOOM0.p, ZOOM_PIE.p), t: path(SHOTS[0].t, ZOOM0.t, ZOOM_PIE.t) };
-      p = shot.p;
-    } else {
-      const push = reduced ? 0 : .045 * win(clock.t, 0, duration);
-      const sway = reduced ? 0 : Math.sin(clock.t / duration * Math.PI) * .12;
-      p = shot.p.map((v, i) => v + (shot.t[i] - v) * push + (i === 0 ? sway : 0));
-    }
+    // review v2: camera is fixed during playback (HR Pack style). The only camera motion is the slow opening
+    // transition when the scenario changes (MOVE seconds, below). No push-in, no sway.
+    let shot = FIXED, p = FIXED.p;
     const k = reduced || !from.current ? 1 : win(clock.t, 0, MOVE);
     if (k < 1) {
       camera.position.set(...p.map((v, i) => mix(from.current.p.getComponent(i), v, k)));
       target.set(...shot.t.map((v, i) => mix(from.current.t.getComponent(i), v, k)));
+    } else if (scenario === 4) {
+      // 05 exception: two slow, small camera moves. 1) gentle push-in toward the board as it turns into the slide;
+      // 2) gentle pull-back/reframe around download-complete so the right-wall 「下載完成」 card is clearly in frame.
+      // Still otherwise; reduced motion shows the final framing, still.
+      const push = reduced ? 1 : swin(clock.t, CAM5.push), back = reduced ? 1 : swin(clock.t, CAM5.back);
+      const A = CAM5.pushed, B = CAM5.final;
+      const pp = FIXED.p.map((v, i) => mix(v, A.p[i], push)), pt = FIXED.t.map((v, i) => mix(v, A.t[i], push));
+      camera.position.set(...pp.map((v, i) => mix(v, B.p[i], back)));
+      target.set(...pt.map((v, i) => mix(v, B.t[i], back)));
     } else { camera.position.set(...p); target.set(...shot.t); }
     camera.lookAt(target);
     const mobile = size.width <= 650, aspect = size.width / size.height;
@@ -675,6 +1291,7 @@ function World({ kind, reduced, lang, onReadyChange }) {
     <directionalLight position={[8, 4, -6]} color="#d5e3fa" intensity={1.4} />
     <Room />
     <Board L={L} />
+    <AlarmBell />
     <ScenarioProps L={L} />
     {/* Ground is the page colour exactly (unlit, no tone mapping) so the canvas has no seam; a transparent plane catches the room's soft shadow. */}
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -.21, 0]}>

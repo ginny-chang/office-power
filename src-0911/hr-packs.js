@@ -125,6 +125,6 @@ export const scenarioReadouts = [
 
 // Seconds each scenario plays before advancing on its own.
 export const scenarioDurations = [25, 25, 12, 12, 12];
-// Sales scenarios are capped at 8 s each.
-export const salesScenarioDurations = [8, 8, 8, 8, 8];
+// Sales scenarios play 12 s each (final result holds at least 4 s).
+export const salesScenarioDurations = [12, 12, 12, 12, 17];
 export const packDurations = { hr: scenarioDurations, sales: salesScenarioDurations };
